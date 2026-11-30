@@ -1,70 +1,64 @@
-# ioc-generic-templated
+# QUINT4 UPS Modbus TCP test IOC
 
-This IOC or IOC template is or was generated from https://github.com/pcdshub/ioc-generic-templated .
+## UPS Modbus TCP test
 
-Please update this readme with information about your IOC!
+This experimental IOC reads the requested QUINT4-UPS/24DC/24DC/10/EIP
+parameters using the installed EPICS Modbus module. It provides only input
+records and configures no Modbus write functions. It does not use a
+StreamDevice `.proto` file.
 
-The intended use of this template is as a starting point for a new hutch-specific IOC that builds from any of our common templates.
+The vendor has indicated that the manual's EIP addresses also apply to
+Modbus TCP. `FUNCTION=3`, `UNIT=1`, zero-based addresses, two-word unsigned
+big-endian values, and high-byte-first strings are **unverified assumptions**.
+The manual numbers adjacent parameters even when they are wider than one
+Modbus register, so conventional multi-register reads might not work.
+Confirm function, address convention, widths, string format and word order
+with Phoenix Contact and the actual device. Do not rely on these PVs for
+protection or control.
 
-You can create a new IOC and pick this as a template to help you get started.
+In `children/ioc-tst-gsd-01.cfg`, set the actual UPS `HOST`, `PORT` (normally
+502), and verified `UNIT` and read `FUNCTION` (3 or 4). `U32` selects the
+Modbus driver's 32-bit type, such as `UINT32_BE` or `UINT32_LE`; `STRING`
+selects its string format; `SCAN` is an EPICS scan period. Every parameter
+is read separately using absolute addressing; scan traffic is proportional to
+the number of records. A communication error is reported by the affected PV.
+`SERIAL:WORDS` exposes four raw 16-bit words because the serial number's
+encoding has not been verified. Measurement values use the manual's units
+(mV, mA and K). Alarm and warning values are raw bit fields.
 
+The EDS identifies 0x30 as status functions, while the manual's status table
+labels it battery firmware. The EDS lists 0x40 as four bytes, but the manual
+lists two. Both interpretations need device verification.
 
-## Naming
+This remains a test IOC based on the `gsd` template; its binary and child
+IOC names have not been renamed for deployment.
 
-If your common IOC repository called ioc-common-iocname, and you're creating an IOC for area, then your new IOC repository should be called ioc-area-iocname on github.
-You can make exceptions to this if you have good reasons to.
+## Build & Deployment
 
-When you clone your IOC from github, feel free to put it in any folder you want.
-When we deploy your IOC it will be placed in a directory structure like ioc/area/iocname, but during development this is not needed.
-I recommend cloning your repository as-is unless you have a specific more comfortable way to work on these.
+### Building
 
+After relocating the repository, clean and rebuild before using generated IOC
+files; they can contain absolute paths to the previous location.
 
-## Cfg files
+All compilation and macro expansion uses `make`:
 
-The template is expecting to use your .cfg files to build specific instances of the common IOC.
-It should result in a build directory that contains standard iocBoot directories.
+```bash
+# Build both parent and child IOCs (from repo root)
+make
 
-All cfg files are expected to point to a specific directory path as the variable "RELEASE",
-after which there are various sorts of specifiers that can be used to parameterize the IOC.
+# Delete all build files
+make clean
 
-Here is an example IMS ioc config file from XCS (with the engineer's name scrubbed for privacy):
-
+# Clean and build in one step
+make rebuild
 ```
-RELEASE=/reg/g/pcds/epics/ioc/common/ims/R6.0.0
-ARCH=rhel7-x86_64
-ENGINEER=My Buddy (mbuddy)
-LOCATION=XCS:XXX
 
-MOTOR(NAME=XCS:USR:MMS:17,PORT=digi-xcs-17:2101)
-MOTOR(NAME=XCS:USR:MMS:18,PORT=digi-xcs-17:2102)
-MOTOR(NAME=XCS:USR:MMS:19,PORT=digi-xcs-17:2103)
-MOTOR(NAME=XCS:USR:MMS:20,PORT=digi-xcs-17:2104)
-MOTOR(NAME=XCS:USR:MMS:21,PORT=digi-xcs-17:2105)
-MOTOR(NAME=XCS:USR:MMS:22,PORT=digi-xcs-17:2106)
-MOTOR(NAME=XCS:USR:MMS:23,PORT=digi-xcs-17:2107)
-MOTOR(NAME=XCS:USR:MMS:24,PORT=digi-xcs-17:2108)
-MOTOR(NAME=XCS:USR:MMS:25,PORT=digi-xcs-17:2109)
-MOTOR(NAME=XCS:USR:MMS:26,PORT=digi-xcs-17:2110)
-MOTOR(NAME=XCS:USR:MMS:27,PORT=digi-xcs-17:2111)
-MOTOR(NAME=XCS:USR:MMS:28,PORT=digi-xcs-17:2112)
-MOTOR(NAME=XCS:USR:MMS:29,PORT=digi-xcs-17:2113)
-MOTOR(NAME=XCS:USR:MMS:30,PORT=digi-xcs-17:2114)
-MOTOR(NAME=XCS:USR:MMS:31,PORT=digi-xcs-17:2115)
-MOTOR(NAME=XCS:USR:MMS:32,PORT=digi-xcs-17:2116)
-MOTOR(NAME=XCS:USR:MMS:33,PORT=mcc-xcs-01:2101)
-MOTOR(NAME=XCS:USR:MMS:34,PORT=mcc-xcs-01:2102)
-MOTOR(NAME=XCS:USR:MMS:35,PORT=mcc-xcs-01:2103)
-MOTOR(NAME=XCS:USR:MMS:36,PORT=mcc-xcs-01:2104)
-MOTOR(NAME=XCS:USR:MMS:37,PORT=mcc-xcs-01:2105)
-MOTOR(NAME=XCS:USR:MMS:38,PORT=mcc-xcs-01:2106)
-MOTOR(NAME=XCS:USR:MMS:39,PORT=mcc-xcs-01:2107)
-MOTOR(NAME=XCS:USR:MMS:40,PORT=mcc-xcs-01:2108)
-MOTOR(NAME=XCS:USR:MMS:41,PORT=mcc-xcs-02:2101)
-MOTOR(NAME=XCS:USR:MMS:42,PORT=mcc-xcs-02:2102)
-MOTOR(NAME=XCS:USR:MMS:43,PORT=mcc-xcs-02:2103)
-MOTOR(NAME=XCS:USR:MMS:44,PORT=mcc-xcs-02:2104)
-MOTOR(NAME=XCS:USR:MMS:45,PORT=mcc-xcs-02:2105)
-MOTOR(NAME=XCS:USR:MMS:46,PORT=mcc-xcs-02:2106)
-MOTOR(NAME=XCS:USR:MMS:47,PORT=mcc-xcs-02:2107)
-MOTOR(NAME=XCS:USR:MMS:48,PORT=mcc-xcs-02:2108)
-```
+### Running
+The build creates a launch script for each child in:
+> /children/build/iocBoot/[ioc_name]/st.cmd
+
+You can run this script directly to start the IOC, but using [IOC Manager](https://confluence.slac.stanford.edu/spaces/PCDS/pages/177176665/IOC+Manager+Staff+Guide) is preferred for ioc process management. Ioc manager will also handle [adding the archive files to the archiver for you](https://confluence.slac.stanford.edu/spaces/timing/pages/433984366/Using+the+Archiver+Scripts+and+Checking+PV+Status).
+
+### Deployment
+
+- Use the `ioc-deploy` script for deployment.

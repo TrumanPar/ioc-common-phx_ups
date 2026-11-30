@@ -1,0 +1,56 @@
+# RELEASE
+# Defines location of external products
+include $(TOP)/RELEASE_SITE
+
+# ===============================================================
+# Define the version of modules needed by
+# IOC apps or other Support apps
+# ===============================================================
+ASYN_MODULE_VERSION          = R4.39-1.0.2
+AUTOSAVE_MODULE_VERSION      = R5.11-2.1.1
+IOCADMIN_MODULE_VERSION      = R3.1.16-1.4.0
+CAPUTLOG_MODULE_VERSION      = R4.0-1.0.0
+MODBUS_MODULE_VERSION        = R3.2-1.0.3
+
+# ============================================================
+# External Support module path definitions
+#
+# If any of these macros expand to a path which
+# contains an "include" directory, that directory will be
+# included in the compiler include path.
+#
+# If any of these macros expand to a path which
+# contains a "lib/<arch>" directory, that directory will be
+# included in the compiler link path for that architecture.
+#
+# If your build fails, look for these paths in your build output
+# ============================================================
+ASYN=$(EPICS_MODULES)/asyn/$(ASYN_MODULE_VERSION)
+AUTOSAVE=$(EPICS_MODULES)/autosave/$(AUTOSAVE_MODULE_VERSION)
+IOCADMIN=$(EPICS_MODULES)/iocAdmin/$(IOCADMIN_MODULE_VERSION)
+CAPUTLOG=$(EPICS_MODULES)/caPutLog/$(CAPUTLOG_MODULE_VERSION)
+MODBUS=$(EPICS_MODULES)/modbus/$(MODBUS_MODULE_VERSION)
+
+# ===============================================================
+# Define the location and version of EPICS base
+# ===============================================================
+EPICS_BASE=$(EPICS_SITE_TOP)/base/$(BASE_MODULE_VERSION)
+
+# Check for valid EPICS_BASE
+ifeq ($(wildcard $(EPICS_BASE)/include),)
+$(error Invalid EPICS_BASE: $(EPICS_BASE)/include)
+endif
+
+# Check for valid modules
+ifeq ($(wildcard $(ASYN)/lib/$(T_A)),)
+$(error Invalid ASYN: $(ASYN)/lib/$(T_A))
+endif
+ifeq ($(wildcard $(AUTOSAVE)/lib/$(T_A)),)
+$(error Invalid AUTOSAVE: $(AUTOSAVE)/lib/$(T_A))
+endif
+ifeq ($(wildcard $(IOCADMIN)/lib/$(T_A)),)
+$(error Invalid IOCADMIN: $(IOCADMIN)/lib/$(T_A))
+endif
+ifeq ($(wildcard $(MODBUS)/lib/$(T_A)),)
+$(error Invalid MODBUS: $(MODBUS)/lib/$(T_A))
+endif
