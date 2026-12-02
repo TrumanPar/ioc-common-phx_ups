@@ -1,0 +1,83 @@
+ # Raw Soft Channel reads DBR_LONG. Wrap unsigned words into the signed range
+ # before conversion so bit 31 cannot discard the other status bits.
+record(calc, "$(BASE):STATUS:FUNCTIONS:SIGNED") {
+    field(INPA, "$(BASE):STATUS:FUNCTIONS CP MS")
+    field(CALC, "A>2147483647?A-4294967296:A")
+    field(EGU, "bitmask")
+    field(TSEL, "$(BASE):STATUS:FUNCTIONS.TIME")
+}
+record(calc, "$(BASE):STATUS:INTERFACE:SIGNED") {
+    field(INPA, "$(BASE):STATUS:INTERFACE CP MS")
+    field(CALC, "A>2147483647?A-4294967296:A")
+    field(EGU, "bitmask")
+    field(TSEL, "$(BASE):STATUS:INTERFACE.TIME")
+}
+record(calc, "$(BASE):ALARM:CODE:SIGNED") {
+    field(INPA, "$(BASE):ALARM:CODE CP MS")
+    field(CALC, "A>2147483647?A-4294967296:A")
+    field(EGU, "bitmask")
+    field(TSEL, "$(BASE):ALARM:CODE.TIME")
+}
+record(calc, "$(BASE):WARNING:CODE:SIGNED") {
+    field(INPA, "$(BASE):WARNING:CODE CP MS")
+    field(CALC, "A>2147483647?A-4294967296:A")
+    field(EGU, "bitmask")
+    field(TSEL, "$(BASE):WARNING:CODE.TIME")
+}
+record(mbbi, "$(BASE):STATUS:BAT_COMM") {
+    field(DESC, "Battery communication")
+    field(DTYP, "Raw Soft Channel")
+    field(INP, "$(BASE):STATUS:FUNCTIONS:SIGNED CP MS")
+    field(NOBT, "2")
+    field(SHFT, "6")
+    field(ZRVL, "0")
+    field(ONVL, "1")
+    field(TWVL, "2")
+    field(THVL, "3")
+    field(ZRST, "Inactive")
+    field(ONST, "Addressing")
+    field(TWST, "Inactive")
+    field(THST, "Normal communication")
+    field(UNSV, "INVALID")
+    field(TSEL, "$(BASE):STATUS:FUNCTIONS.TIME")
+}
+record(mbbi, "$(BASE):STATUS:MODE") {
+    field(DESC, "Mode selector")
+    field(DTYP, "Raw Soft Channel")
+    field(INP, "$(BASE):STATUS:INTERFACE:SIGNED CP MS")
+    field(NOBT, "4")
+    field(SHFT, "7")
+    field(ZRVL, "0")
+    field(ONVL, "1")
+    field(TWVL, "2")
+    field(THVL, "3")
+    field(FRVL, "4")
+    field(SXVL, "6")
+    field(SVVL, "7")
+    field(EIVL, "8")
+    field(NIVL, "9")
+    field(ZRST, "Custom / permanent")
+    field(ONST, "1 min")
+    field(TWST, "2 min")
+    field(THST, "3 min")
+    field(FRST, "5 min")
+    field(SXST, "10 min")
+    field(SVST, "15 min")
+    field(EIST, "20 min")
+    field(NIST, "PC mode")
+    field(UNSV, "INVALID")
+    field(TSEL, "$(BASE):STATUS:INTERFACE.TIME")
+}
+record(mbbi, "$(BASE):BAT:MODULE:FUSE") {
+    field(DESC, "Battery fuse")
+    field(DTYP, "Raw Soft Channel")
+    field(INP, "$(BASE):BAT:MODULE:FUSE_RAW CP MS")
+    field(NOBT, "16")
+    field(ZRVL, "65535")
+    field(ONVL, "23861")
+    field(ZRST, "Fuse OK")
+    field(ONST, "Fuse broken")
+    field(ONSV, "MAJOR")
+    field(UNSV, "INVALID")
+    field(TSEL, "$(BASE):BAT:MODULE:FUSE_RAW.TIME")
+}

@@ -1,4 +1,4 @@
-#!$$IOCTOP/bin/$$IF(TARGET_ARCH,$$TARGET_ARCH,rhel7-x86_64)/gsd
+#!$$IOCTOP/bin/$$IF(TARGET_ARCH,$$TARGET_ARCH,rhel7-x86_64)/ups
 
 epicsEnvSet( "IOCNAME",	  "$$IOCNAME" )
 epicsEnvSet( "ENGINEER",  "$$ENGINEER" )
@@ -15,8 +15,8 @@ cd("$(IOCTOP)")
 < /reg/d/iocCommon/All/pre_linux.cmd
 
 ## Register all support components
-dbLoadDatabase( "dbd/gsd.dbd" )
-gsd_registerRecordDeviceDriver(pdbbase)
+dbLoadDatabase( "dbd/ups.dbd" )
+ups_registerRecordDeviceDriver(pdbbase)
 
 
 ## Set up IOC/hardware links -- LAN connection
@@ -24,17 +24,27 @@ gsd_registerRecordDeviceDriver(pdbbase)
 $$LOOP(DEVICE)
 drvAsynIPPortConfigure("bus$$INDEX", "$$HOST:$$PORT", 0, 0, 0)
 modbusInterposeConfig("bus$$INDEX", 0, 2000, 0)
-drvModbusAsynConfigure("ups$$INDEX:1", "bus$$INDEX", $$IF(UNIT,$$UNIT,1), $$IF(FUNCTION,$$FUNCTION,3), -1, 1, "UINT16", 0, "QUINT4_UPS")
-drvModbusAsynConfigure("ups$$INDEX:2", "bus$$INDEX", $$IF(UNIT,$$UNIT,1), $$IF(FUNCTION,$$FUNCTION,3), -1, 2, "UINT32_BE", 0, "QUINT4_UPS")
-drvModbusAsynConfigure("ups$$INDEX:4", "bus$$INDEX", $$IF(UNIT,$$UNIT,1), $$IF(FUNCTION,$$FUNCTION,3), -1, 4, "UINT16", 0, "QUINT4_UPS")
-drvModbusAsynConfigure("ups$$INDEX:16", "bus$$INDEX", $$IF(UNIT,$$UNIT,1), $$IF(FUNCTION,$$FUNCTION,3), -1, 16, "STRING_HIGH_LOW", 0, "QUINT4_UPS")
+# Unit 1 and function 3 (read holding registers) succeeded in hardware probes.
+drvModbusAsynConfigure("ups$$INDEX:1", "bus$$INDEX", 1, 3, -1, 1, "UINT16", 0, "QUINT4_UPS")
+drvModbusAsynConfigure("ups$$INDEX:2", "bus$$INDEX", 1, 3, -1, 2, "UINT32_LE", 0, "QUINT4_UPS")
+drvModbusAsynConfigure("ups$$INDEX:4", "bus$$INDEX", 1, 3, -1, 4, "UINT16", 0, "QUINT4_UPS")
+drvModbusAsynConfigure("ups$$INDEX:16", "bus$$INDEX", 1, 3, -1, 16, "STRING_HIGH_LOW", 0, "QUINT4_UPS")
+# Function 16 writes exactly the requested value.
+# Positive pollMsec permits initial reads of numeric outputs; write ports do not poll.
+drvModbusAsynConfigure("ups$$INDEX:W1", "bus$$INDEX", 1, 16, -1, 1, "UINT16", 1, "QUINT4_UPS")
+drvModbusAsynConfigure("ups$$INDEX:W2", "bus$$INDEX", 1, 16, -1, 2, "UINT32_LE", 1, "QUINT4_UPS")
+# Relative string ports support Modbus's initial-read cache for string outputs.
+drvModbusAsynConfigure("ups$$INDEX:W_DEVICE_NAME", "bus$$INDEX", 1, 16, 4096, 16, "STRING_HIGH_LOW", 1, "QUINT4_UPS")
+drvModbusAsynConfigure("ups$$INDEX:W_SYSTEM_NAME", "bus$$INDEX", 1, 16, 4128, 16, "STRING_HIGH_LOW", 1, "QUINT4_UPS")
 $$ENDLOOP(DEVICE)
 
 ## Load record instances
 dbLoadRecords( "db/iocSoft.db", "IOC=$(IOC_PV)")
 dbLoadRecords( "db/save_restoreStatus.db", "P=$(IOC_PV):")
 $$LOOP(DEVICE)
-dbLoadRecords("db/upsTest.db", "BASE=$$BASE, DEV=ups$$INDEX, SCAN=$$IF(SCAN,$$SCAN,10 second), U32=$$IF(U32,$$U32,UINT32_BE), STRING=$$IF(STRING,$$STRING,STRING_HIGH_LOW)")
+dbLoadRecords("db/ups.db", "BASE=$$BASE, DEV=ups$$INDEX, SCAN=$$IF(SCAN,$$SCAN,10 second), U32=UINT32_LE, STRING=STRING_HIGH_LOW")
+dbLoadRecords("db/upsSettings.db", "BASE=$$BASE, DEV=ups$$INDEX, SCAN=$$IF(SCAN,$$SCAN,10 second), U32=UINT32_LE, STRING=STRING_HIGH_LOW")
+dbLoadRecords("db/upsStatus.db", "BASE=$$BASE")
 $$ENDLOOP(DEVICE)
 
 ## Setup autosave
@@ -48,6 +58,8 @@ save_restoreSet_DatedBackupFiles( 1 )
 
 set_pass0_restoreFile( "autoSettings.sav" )
 set_pass0_restoreFile( "$$IOCNAME.sav" )
+# Restore UPS values after device initialization and before PINI processing.
+set_pass1_restoreFile( "upsSettings.sav" )
 
 # Configure access security: this is required for caPutLog.
 asSetFilename("$(ACF_FILE)")
@@ -71,10 +83,12 @@ caPutLogInit("${EPICS_CAPUTLOG_HOST}:${EPICS_CAPUTLOG_PORT}", 0)
 
 # Create autosave files from info directives
 makeAutosaveFileFromDbInfo( "$(IOC_DATA)/$(IOC)/autosave/autoSettings.req", "autosaveFields" )
+makeAutosaveFileFromDbInfo( "$(IOC_DATA)/$(IOC)/autosave/upsSettings.req", "upsAutosaveFields" )
 
 # Start autosave backups
 create_monitor_set( "autoSettings.req", 5, "" )
 create_monitor_set( "$$IOCNAME.req", 5, "" )
+create_monitor_set( "upsSettings.req", 5, "" )
 
 # All IOCs should dump some common info after initial startup.
 < /reg/d/iocCommon/All/post_linux.cmd

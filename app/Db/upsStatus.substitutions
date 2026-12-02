@@ -1,0 +1,101 @@
+# Manual sections 16.14-16.18. Decode existing reads; no extra Modbus requests.
+file upsStatus.template {
+    pattern { NAME, DESC, SOURCE, BIT, ZERO, ONE, SEVERITY }
+    { "STATUS:STARTUP", "Starting up", "STATUS:FUNCTIONS", 0, "False", "True", "NO_ALARM" }
+    { "STATUS:MAINS", "Mains mode", "STATUS:FUNCTIONS", 1, "Inactive", "Active", "NO_ALARM" }
+    { "STATUS:BATTERY", "Battery mode", "STATUS:FUNCTIONS", 2, "Inactive", "Active", "NO_ALARM" }
+    { "STATUS:OUTPUT", "UPS output", "STATUS:FUNCTIONS", 3, "Off", "On", "NO_ALARM" }
+    { "STATUS:BOOST", "UPS boost", "STATUS:FUNCTIONS", 4, "Inactive", "Active", "NO_ALARM" }
+    { "STATUS:CHARGER", "Charger", "STATUS:FUNCTIONS", 5, "Off", "On", "NO_ALARM" }
+    { "STATUS:AUTONOMIC_START", "Autonomic start input", "STATUS:FUNCTIONS", 8, "Inactive", "Active", "NO_ALARM" }
+    { "STATUS:REMOTE", "Remote input", "STATUS:FUNCTIONS", 9, "Inactive", "Active", "NO_ALARM" }
+    { "STATUS:REMOTE_USE", "Remote-use flag", "STATUS:FUNCTIONS", 10, "Unset", "Set", "NO_ALARM" }
+    { "STATUS:SUPPLY_BOOST", "Power supply boost", "STATUS:FUNCTIONS", 11, "Inactive", "Active", "NO_ALARM" }
+    { "STATUS:EXTRA_CHARGER", "Phoenix extra charger", "STATUS:FUNCTIONS", 13, "Disconnected", "Connected", "NO_ALARM" }
+    { "STATUS:SERVICE", "Service mode", "STATUS:FUNCTIONS", 14, "Inactive", "Active", "NO_ALARM" }
+    { "STATUS:DELAY1", "Battery mode PC shutdown delay timer", "STATUS:FUNCTIONS", 15, "Idle", "Running", "NO_ALARM" }
+    { "STATUS:DELAY2", "Battery mode delay 2 timer", "STATUS:FUNCTIONS", 16, "Idle", "Running", "NO_ALARM" }
+    { "STATUS:DELAY3", "Battery mode delay 3 timer", "STATUS:FUNCTIONS", 17, "Idle", "Running", "NO_ALARM" }
+    { "STATUS:EXTERNAL_CHARGER", "External charger", "STATUS:FUNCTIONS", 18, "Inactive", "Active", "NO_ALARM" }
+    { "STATUS:BUFFER_READY", "Ready to buffer", "STATUS:FUNCTIONS", 19, "False", "True", "NO_ALARM" }
+    { "STATUS:BUTTON_USE", "Service button enabled", "STATUS:FUNCTIONS", 20, "Disabled", "Enabled", "NO_ALARM" }
+    { "STATUS:SELECTOR_USE", "Mode selector use", "STATUS:FUNCTIONS", 21, "Inactive", "Active", "NO_ALARM" }
+    { "STATUS:SYSTEM_TEST", "System test", "STATUS:FUNCTIONS", 22, "Inactive", "Active", "NO_ALARM" }
+    { "STATUS:CAPACITY_TEST", "Battery capacity test", "STATUS:FUNCTIONS", 23, "Inactive", "Active", "NO_ALARM" }
+    { "STATUS:BATTERY_PRESENT", "Battery presence", "STATUS:FUNCTIONS", 24, "Disconnected", "Connected", "NO_ALARM" }
+    { "STATUS:SOC_INITIALIZED", "SOC initialization", "STATUS:FUNCTIONS", 25, "Not initialized", "Initialized", "NO_ALARM" }
+    { "STATUS:LOG_AVAILABLE", "New log data", "STATUS:FUNCTIONS", 26, "False", "True", "NO_ALARM" }
+    { "STATUS:DO1", "Alarm output", "STATUS:INTERFACE", 0, "False", "True", "MAJOR" }
+    { "STATUS:DO2", "On battery output", "STATUS:INTERFACE", 1, "False", "True", "NO_ALARM" }
+    { "STATUS:DO3", "Ready output", "STATUS:INTERFACE", 2, "False", "True", "NO_ALARM" }
+    { "STATUS:DI1", "Remote input", "STATUS:INTERFACE", 4, "False", "True", "NO_ALARM" }
+    { "STATUS:DI2", "Boost input", "STATUS:INTERFACE", 5, "False", "True", "NO_ALARM" }
+    { "STATUS:DI3", "Battery start input", "STATUS:INTERFACE", 6, "False", "True", "NO_ALARM" }
+    { "STATUS:SERVICE_BUTTON", "Service button", "STATUS:INTERFACE", 11, "Not pressed", "Pressed", "NO_ALARM" }
+    { "STATUS:LED_GREEN", "Green LED", "STATUS:INTERFACE", 12, "Off", "On", "NO_ALARM" }
+    { "STATUS:LED_YELLOW", "Yellow LED", "STATUS:INTERFACE", 13, "Off", "On", "NO_ALARM" }
+    { "STATUS:LED_RED", "Red LED", "STATUS:INTERFACE", 14, "Off", "On", "NO_ALARM" }
+    { "STATUS:BARGRAPH_RED", "Red bargraph", "STATUS:INTERFACE", 15, "Off", "On", "NO_ALARM" }
+    { "STATUS:BARGRAPH_GREEN1", "Green bargraph 1", "STATUS:INTERFACE", 16, "Off", "On", "NO_ALARM" }
+    { "STATUS:BARGRAPH_GREEN2", "Green bargraph 2", "STATUS:INTERFACE", 17, "Off", "On", "NO_ALARM" }
+    { "STATUS:BARGRAPH_GREEN3", "Green bargraph 3", "STATUS:INTERFACE", 18, "Off", "On", "NO_ALARM" }
+    { "STATUS:BARGRAPH_GREEN4", "Green bargraph 4", "STATUS:INTERFACE", 19, "Off", "On", "NO_ALARM" }
+    { "STATUS:BARGRAPH_GREEN5", "Green bargraph 5", "STATUS:INTERFACE", 20, "Off", "On", "NO_ALARM" }
+    { "STATUS:SFB", "SFB input", "STATUS:INTERFACE", 21, "Inactive", "Active", "NO_ALARM" }
+    { "ALARM:BATTERY", "Battery collective alarm", "ALARM:CODE", 1, "OK", "ERROR", "MAJOR" }
+    { "ALARM:REPLACE", "Replace battery", "ALARM:CODE", 2, "OK", "ERROR", "MAJOR" }
+    { "ALARM:NOT_DETECTED", "Battery not detected", "ALARM:CODE", 3, "OK", "ERROR", "MAJOR" }
+    { "ALARM:FUSE", "Battery fuse check failed", "ALARM:CODE", 4, "OK", "ERROR", "MAJOR" }
+    { "ALARM:TECHNOLOGY", "Inconsistent battery technologies", "ALARM:CODE", 5, "OK", "ERROR", "MAJOR" }
+    { "ALARM:TEMPERATURE", "Battery temperature outside limits", "ALARM:CODE", 6, "OK", "ERROR", "MAJOR" }
+    { "ALARM:QUALITY_TEST", "Initial battery quality test failed", "ALARM:CODE", 7, "OK", "ERROR", "MAJOR" }
+    { "ALARM:REFERENCE_TEST", "Discharge reference test failed", "ALARM:CODE", 8, "OK", "ERROR", "MAJOR" }
+    { "ALARM:DISCHARGE_TEST", "Battery discharge test failed", "ALARM:CODE", 9, "OK", "ERROR", "MAJOR" }
+    { "ALARM:CHARGING_VOLTAGE", "Battery voltage low during charging", "ALARM:CODE", 10, "OK", "ERROR", "MAJOR" }
+    { "ALARM:CHARGING_TIME", "Charging time exceeded", "ALARM:CODE", 11, "OK", "ERROR", "MAJOR" }
+    { "ALARM:BLOCK_VOLTAGES", "Battery block voltages differ", "ALARM:CODE", 12, "OK", "ERROR", "MAJOR" }
+    { "ALARM:CAPACITY_TEST", "Capacity test below 80 percent", "ALARM:CODE", 13, "OK", "ERROR", "MAJOR" }
+    { "ALARM:RUNTIME_TEST", "Capacity test below selected runtime", "ALARM:CODE", 14, "OK", "ERROR", "MAJOR" }
+    { "ALARM:SOH", "SOH below alarm threshold", "ALARM:CODE", 15, "OK", "ERROR", "MAJOR" }
+    { "ALARM:LIFETIME", "Remaining lifetime below threshold", "ALARM:CODE", 16, "OK", "ERROR", "MAJOR" }
+    { "ALARM:REPLACE_TIME", "User replacement time reached", "ALARM:CODE", 17, "OK", "ERROR", "MAJOR" }
+    { "ALARM:DISCHARGED", "Battery discharged collective alarm", "ALARM:CODE", 18, "OK", "ERROR", "MAJOR" }
+    { "ALARM:VOLTAGE", "Voltage below alarm threshold", "ALARM:CODE", 19, "OK", "ERROR", "MAJOR" }
+    { "ALARM:SOC", "SOC below alarm threshold", "ALARM:CODE", 20, "OK", "ERROR", "MAJOR" }
+    { "ALARM:TIME", "Runtime below alarm threshold", "ALARM:CODE", 21, "OK", "ERROR", "MAJOR" }
+    { "ALARM:DEVICE", "Device collective failure", "ALARM:CODE", 23, "OK", "ERROR", "MAJOR" }
+    { "ALARM:OUTPUT1", "Output 1 failure", "ALARM:CODE", 24, "OK", "ERROR", "MAJOR" }
+    { "ALARM:OUTPUT2", "Output 2 failure", "ALARM:CODE", 25, "OK", "ERROR", "MAJOR" }
+    { "ALARM:CHARGER", "Charger internal test failed", "ALARM:CODE", 26, "OK", "ERROR", "MAJOR" }
+    { "ALARM:MEASUREMENT", "Internal measurement fault", "ALARM:CODE", 27, "OK", "ERROR", "MAJOR" }
+    { "ALARM:OVERHEATED", "Component overheated", "ALARM:CODE", 28, "OK", "ERROR", "MAJOR" }
+    { "ALARM:SERVICE", "Service mode active", "ALARM:CODE", 30, "OK", "ERROR", "MAJOR" }
+    { "WARNING:BATTERY", "Battery collective warning", "WARNING:CODE", 1, "OK", "WARNING", "MINOR" }
+    { "WARNING:COMMUNICATION", "Battery communication fault", "WARNING:CODE", 2, "OK", "WARNING", "MINOR" }
+    { "WARNING:NO_REPLACEMENT", "Service ended without battery change", "WARNING:CODE", 3, "OK", "WARNING", "MINOR" }
+    { "WARNING:BATTERY_COUNT", "Battery count differs from configured", "WARNING:CODE", 4, "OK", "WARNING", "MINOR" }
+    { "WARNING:TEMPERATURE", "Battery outside nominal temperature", "WARNING:CODE", 6, "OK", "WARNING", "MINOR" }
+    { "WARNING:EXTRA_BATTERY", "Additional battery detected", "WARNING:CODE", 7, "OK", "WARNING", "MINOR" }
+    { "WARNING:CAPACITIES", "Inconsistent battery capacities", "WARNING:CODE", 8, "OK", "WARNING", "MINOR" }
+    { "WARNING:CAPACITY_HIGH", "Battery capacity too high", "WARNING:CODE", 9, "OK", "WARNING", "MINOR" }
+    { "WARNING:CAPACITY_LOW", "Battery capacity too small", "WARNING:CODE", 10, "OK", "WARNING", "MINOR" }
+    { "WARNING:DELTA_TEMP", "Battery module temperatures differ", "WARNING:CODE", 11, "OK", "WARNING", "MINOR" }
+    { "WARNING:SOH", "SOH below warning threshold", "WARNING:CODE", 12, "OK", "WARNING", "MINOR" }
+    { "WARNING:LIFETIME", "Remaining lifetime below threshold", "WARNING:CODE", 13, "OK", "WARNING", "MINOR" }
+    { "WARNING:USER_COUNTER", "User counter end value reached", "WARNING:CODE", 14, "OK", "WARNING", "MINOR" }
+    { "WARNING:DISCHARGED", "Battery discharged collective warning", "WARNING:CODE", 16, "OK", "WARNING", "MINOR" }
+    { "WARNING:VOLTAGE", "Voltage below warning threshold", "WARNING:CODE", 17, "OK", "WARNING", "MINOR" }
+    { "WARNING:SOC", "SOC below warning threshold", "WARNING:CODE", 18, "OK", "WARNING", "MINOR" }
+    { "WARNING:TIME", "Runtime below warning threshold", "WARNING:CODE", 19, "OK", "WARNING", "MINOR" }
+    { "WARNING:DEVICE", "Device function collective warning", "WARNING:CODE", 22, "OK", "WARNING", "MINOR" }
+    { "WARNING:EXTRA_CHARGER", "Extra charger communication fault", "WARNING:CODE", 23, "OK", "WARNING", "MINOR" }
+    { "WARNING:HOST", "Host communication fault", "WARNING:CODE", 24, "OK", "WARNING", "MINOR" }
+    { "WARNING:REMOTE", "Remote input connected to ground", "WARNING:CODE", 25, "OK", "WARNING", "MINOR" }
+    { "WARNING:CONTROLS", "Button or mode selector deactivated", "WARNING:CODE", 26, "OK", "WARNING", "MINOR" }
+    { "WARNING:AMBIENT", "Outside ambient specification", "WARNING:CODE", 27, "OK", "WARNING", "MINOR" }
+    { "WARNING:EXTERNAL_CHARGER", "External charger disabled", "WARNING:CODE", 28, "OK", "WARNING", "MINOR" }
+    { "WARNING:CAPACITY_TEST", "Battery capacity test active", "WARNING:CODE", 29, "OK", "WARNING", "MINOR" }
+}
+file upsStatusEnums.template {
+    { }
+}

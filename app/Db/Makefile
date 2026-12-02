@@ -12,7 +12,10 @@ include $(TOP)/configure/CONFIG
 # databases, templates, substitutions like this
 DB_INSTALLS += $(IOCADMIN)/db/iocSoft.db
 DB_INSTALLS += $(AUTOSAVE)/db/save_restoreStatus.db
-DB += upsTest.db
+DB += ups.db
+DB += upsSettings.db
+DB += upsStatus.db
+ARCHIVE += ups.archive
 
 include $(TOP)/configure/RULES
 #----------------------------------------

@@ -1,0 +1,3741 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>UPS</class>
+ <widget class="QWidget" name="UPS">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>850</width>
+    <height>777</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>760</width>
+    <height>480</height>
+   </size>
+  </property>
+  <property name="palette">
+   <palette>
+    <active>
+     <colorrole role="WindowText">
+      <brush brushstyle="SolidPattern">
+       <color alpha="255">
+        <red>35</red>
+        <green>35</green>
+        <blue>35</blue>
+       </color>
+      </brush>
+     </colorrole>
+    </active>
+    <inactive>
+     <colorrole role="WindowText">
+      <brush brushstyle="SolidPattern">
+       <color alpha="255">
+        <red>35</red>
+        <green>35</green>
+        <blue>35</blue>
+       </color>
+      </brush>
+     </colorrole>
+    </inactive>
+    <disabled>
+     <colorrole role="WindowText">
+      <brush brushstyle="SolidPattern">
+       <color alpha="255">
+        <red>190</red>
+        <green>190</green>
+        <blue>190</blue>
+       </color>
+      </brush>
+     </colorrole>
+    </disabled>
+   </palette>
+  </property>
+  <property name="font">
+   <font>
+    <family>Sans Serif</family>
+    <pointsize>11</pointsize>
+   </font>
+  </property>
+  <property name="windowTitle">
+   <string>QUINT4 UPS Diagnostics</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QGroupBox { border: 1px solid #b8b8b8; border-radius: 2px; margin-top: 12px; padding: 12px; }
+QGroupBox::title { subcontrol-origin: margin; left: 12px; padding: 0 5px; }
+PyDMLabel { border: 1px solid #c0c0c0; padding: 4px; }
+PyDMLabel[alarmSensitiveContent=&quot;true&quot;][alarmSeverity=&quot;1&quot;] { color: #000000; background-color: #EBEB00; border: 2px solid #EBEB00; }
+PyDMLabel[alarmSensitiveContent=&quot;true&quot;][alarmSeverity=&quot;2&quot;] { color: #000000; background-color: #FF0000; border: 2px solid #FF0000; }
+PyDMLabel[alarmSensitiveContent=&quot;true&quot;][alarmSeverity=&quot;3&quot;] { color: #000000; background-color: #EB00EB; border: 2px solid #EB00EB; }
+PyDMLabel[alarmSensitiveContent=&quot;true&quot;][alarmSeverity=&quot;4&quot;] { color: #000000; background-color: #FFFFFF; border: 2px dashed #232323; }
+PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing">
+    <number>12</number>
+   </property>
+   <property name="leftMargin">
+    <number>12</number>
+   </property>
+   <property name="topMargin">
+    <number>12</number>
+   </property>
+   <property name="rightMargin">
+    <number>12</number>
+   </property>
+   <property name="bottomMargin">
+    <number>12</number>
+   </property>
+   <item>
+    <widget class="PyDMLabel" name="title">
+     <property name="font">
+      <font>
+       <family>Sans Serif</family>
+       <pointsize>12</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">PyDMLabel { background-color: #e8f4f8; border: 1px solid #90c8e0; padding: 5px; color: rgb(43, 43, 43); }</string>
+     </property>
+     <property name="text">
+      <string>QUINT4 UPS Diagnostics - ${BASE}</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+     <property name="alarmSensitiveContent" stdset="0">
+      <bool>false</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTabWidget" name="tabs">
+     <property name="currentIndex">
+      <number>2</number>
+     </property>
+     <widget class="QWidget" name="liveTab">
+      <attribute name="title">
+       <string>Diagnostics</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="liveTabLayout">
+       <item>
+        <widget class="QScrollArea" name="liveScroll">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="horizontalScrollBarPolicy">
+          <enum>Qt::ScrollBarAlwaysOff</enum>
+         </property>
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="liveContents">
+          <property name="geometry">
+           <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>790</width>
+            <height>2072</height>
+           </rect>
+          </property>
+          <layout class="QVBoxLayout" name="liveLayout">
+           <property name="spacing">
+            <number>12</number>
+           </property>
+           <item>
+            <widget class="QGroupBox" name="interfaceGroup">
+             <property name="title">
+              <string>Overview</string>
+             </property>
+             <layout class="QFormLayout" name="interfaceForm">
+              <property name="fieldGrowthPolicy">
+               <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+              </property>
+              <property name="rowWrapPolicy">
+               <enum>QFormLayout::WrapLongRows</enum>
+              </property>
+              <property name="verticalSpacing">
+               <number>10</number>
+              </property>
+              <item row="1" column="0">
+               <widget class="QLabel" name="systemNameLabel">
+                <property name="text">
+                 <string>System name</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="PyDMLabel" name="deviceName">
+                <property name="font">
+                 <font>
+                  <family>Sans Serif</family>
+                  <pointsize>11</pointsize>
+                  <weight>75</weight>
+                  <bold>true</bold>
+                 </font>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:DEVICE_NAME_RBV</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="deviceNameLabel">
+                <property name="text">
+                 <string>Device name</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="PyDMLabel" name="systemName">
+                <property name="font">
+                 <font>
+                  <family>Sans Serif</family>
+                  <pointsize>11</pointsize>
+                  <weight>75</weight>
+                  <bold>true</bold>
+                 </font>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:SYSTEM_NAME_RBV</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="0">
+               <widget class="QLabel" name="interface0Label">
+                <property name="toolTip">
+                 <string>DO1: assigned alarm output.</string>
+                </property>
+                <property name="text">
+                 <string>Alarm</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="1">
+               <widget class="PyDMLabel" name="interface0">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:STATUS:DO1</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="0">
+               <widget class="QLabel" name="interface1Label">
+                <property name="toolTip">
+                 <string>DO2: assigned battery-mode output.</string>
+                </property>
+                <property name="text">
+                 <string>On Battery</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="1">
+               <widget class="PyDMLabel" name="interface1">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:STATUS:DO2</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="0">
+               <widget class="QLabel" name="interface2Label">
+                <property name="toolTip">
+                 <string>DO3: assigned buffer-ready output.</string>
+                </property>
+                <property name="text">
+                 <string>Ready</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="1">
+               <widget class="PyDMLabel" name="interface2">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:STATUS:DO3</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="0">
+               <widget class="QLabel" name="interface3Label">
+                <property name="toolTip">
+                 <string>DI1: assigned active-low Remote input. This is the input state, not the Remote-function enable.</string>
+                </property>
+                <property name="text">
+                 <string>Remote</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="1">
+               <widget class="PyDMLabel" name="interface3">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:STATUS:DI1</string>
+                </property>
+               </widget>
+              </item>
+              <item row="9" column="0">
+               <widget class="QLabel" name="statusLedLabel">
+                <property name="text">
+                 <string>Status LED</string>
+                </property>
+               </widget>
+              </item>
+              <item row="9" column="1">
+               <widget class="PyDMDrawingCircle" name="statusLed">
+                <property name="minimumSize">
+                 <size>
+                  <width>36</width>
+                  <height>36</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>36</width>
+                  <height>36</height>
+                 </size>
+                </property>
+                <property name="toolTip">
+                 <string>Front-panel status LED. Gray: off. Magenta: invalid data or multiple color bits set. White/dashed: disconnected. Updates at the IOC scan rate.</string>
+                </property>
+                <property name="rules" stdset="0">
+                 <string>[{&quot;name&quot;:&quot;Physical LED color&quot;,&quot;property&quot;:&quot;Set Brush Color&quot;,&quot;expression&quot;:&quot;QColor('#ff00ff' if ch[1] &gt;= 3 else {0:'#646464',1:'#00a000',2:'#ffd000',4:'#d00000'}.get((int(ch[0]) &gt;&gt; 12) &amp; 7, '#ff00ff'))&quot;,&quot;channels&quot;:[{&quot;channel&quot;:&quot;ca://${BASE}:STATUS:INTERFACE&quot;,&quot;trigger&quot;:true,&quot;use_enum&quot;:false},{&quot;channel&quot;:&quot;ca://${BASE}:STATUS:INTERFACE.SEVR&quot;,&quot;trigger&quot;:true,&quot;use_enum&quot;:false}]}]</string>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveBorder" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:STATUS:INTERFACE</string>
+                </property>
+                <property name="brush" stdset="0">
+                 <brush brushstyle="SolidPattern">
+                  <color alpha="255">
+                   <red>255</red>
+                   <green>255</green>
+                   <blue>255</blue>
+                  </color>
+                 </brush>
+                </property>
+                <property name="penStyle" stdset="0">
+                 <enum>Qt::SolidLine</enum>
+                </property>
+                <property name="penWidth" stdset="0">
+                 <double>2.000000000000000</double>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="0">
+               <widget class="QLabel" name="batteryBargraphLabel">
+                <property name="text">
+                 <string>Battery bargraph</string>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="1">
+               <layout class="QVBoxLayout" name="batteryIconLayout">
+                <property name="spacing">
+                 <number>0</number>
+                </property>
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item alignment="Qt::AlignHCenter">
+                 <widget class="QFrame" name="batteryTerminal">
+                  <property name="minimumSize">
+                   <size>
+                    <width>18</width>
+                    <height>5</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>18</width>
+                    <height>5</height>
+                   </size>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">QFrame { background-color: #232323; }</string>
+                  </property>
+                 </widget>
+                </item>
+                <item alignment="Qt::AlignHCenter">
+                 <widget class="QFrame" name="batteryOutline">
+                  <property name="minimumSize">
+                   <size>
+                    <width>58</width>
+                    <height>127</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>58</width>
+                    <height>127</height>
+                   </size>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">QFrame#batteryOutline { border: 2px solid #232323; border-radius: 2px; }</string>
+                  </property>
+                  <layout class="QVBoxLayout" name="batteryOutlineLayout">
+                   <property name="leftMargin">
+                    <number>4</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>4</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>4</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>4</number>
+                   </property>
+                   <item>
+                    <widget class="PyDMByteIndicator" name="batteryBargraph">
+                     <property name="channel" stdset="0">
+                      <string>ca://${BASE}:STATUS:INTERFACE</string>
+                     </property>
+                     <property name="onColor" stdset="0">
+                      <color>
+                       <red>0</red>
+                       <green>160</green>
+                       <blue>0</blue>
+                      </color>
+                     </property>
+                     <property name="offColor" stdset="0">
+                      <color>
+                       <red>100</red>
+                       <green>100</green>
+                       <blue>100</blue>
+                      </color>
+                     </property>
+                     <property name="orientation" stdset="0">
+                      <enum>Qt::Vertical</enum>
+                     </property>
+                     <property name="showLabels" stdset="0">
+                      <bool>false</bool>
+                     </property>
+                     <property name="bigEndian" stdset="0">
+                      <bool>true</bool>
+                     </property>
+                     <property name="circles" stdset="0">
+                      <bool>false</bool>
+                     </property>
+                     <property name="numBits" stdset="0">
+                      <number>5</number>
+                     </property>
+                     <property name="shift" stdset="0">
+                      <number>16</number>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="11" column="0">
+               <widget class="QLabel" name="socLabel">
+                <property name="text">
+                 <string>State of charge (SOC)</string>
+                </property>
+               </widget>
+              </item>
+              <item row="11" column="1">
+               <widget class="PyDMLabel" name="soc">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:SOC</string>
+                </property>
+               </widget>
+              </item>
+              <item row="12" column="0">
+               <widget class="QLabel" name="sohLabel">
+                <property name="text">
+                 <string>State of health (SOH)</string>
+                </property>
+               </widget>
+              </item>
+              <item row="12" column="1">
+               <widget class="PyDMLabel" name="soh">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:SOH</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="measurementsGroup">
+             <property name="title">
+              <string>Measurements</string>
+             </property>
+             <layout class="QFormLayout" name="measurementsForm">
+              <property name="fieldGrowthPolicy">
+               <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+              </property>
+              <property name="rowWrapPolicy">
+               <enum>QFormLayout::WrapLongRows</enum>
+              </property>
+              <property name="verticalSpacing">
+               <number>10</number>
+              </property>
+              <item row="0" column="0">
+               <widget class="QLabel" name="vinLabel">
+                <property name="text">
+                 <string>Input voltage</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="PyDMLabel" name="vin">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:VIN</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="iinLabel">
+                <property name="text">
+                 <string>Input current</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="PyDMLabel" name="iin">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:IIN</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="voutLabel">
+                <property name="text">
+                 <string>Output voltage</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="PyDMLabel" name="vout">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:VOUT</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="ioutLabel">
+                <property name="text">
+                 <string>Output current</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="PyDMLabel" name="iout">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:IOUT</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="0">
+               <widget class="QLabel" name="batVoltageLabel">
+                <property name="toolTip">
+                 <string>UPS battery-voltage status at 0x200A, not the separate battery-module internal or block voltage.</string>
+                </property>
+                <property name="text">
+                 <string>Battery voltage (UPS)</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="1">
+               <widget class="PyDMLabel" name="batVoltage">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:VOLTAGE</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="0">
+               <widget class="QLabel" name="batCurrentLabel">
+                <property name="text">
+                 <string>Battery current</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="1">
+               <widget class="PyDMLabel" name="batCurrent">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:CURRENT</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="0">
+               <widget class="QLabel" name="batTempLabel">
+                <property name="text">
+                 <string>Battery temperature</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="1">
+               <widget class="PyDMLabel" name="batTemp">
+                <property name="toolTip">
+                 <string>Red: IOC battery temperature limit exceeded. Magenta: temperature or limits invalid.</string>
+                </property>
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:TEMP</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="0">
+               <widget class="QLabel" name="upsTempLabel">
+                <property name="text">
+                 <string>UPS temperature</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="1">
+               <widget class="PyDMLabel" name="upsTemp">
+                <property name="toolTip">
+                 <string>Red: IOC UPS temperature limit exceeded. Magenta: temperature or limits invalid.</string>
+                </property>
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:TEMP</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="statusGroup">
+             <property name="title">
+              <string>Operating State</string>
+             </property>
+             <layout class="QFormLayout" name="statusForm">
+              <property name="fieldGrowthPolicy">
+               <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+              </property>
+              <property name="rowWrapPolicy">
+               <enum>QFormLayout::WrapLongRows</enum>
+              </property>
+              <property name="verticalSpacing">
+               <number>10</number>
+              </property>
+              <item row="2" column="0">
+               <widget class="QLabel" name="chargeSettingLabel">
+                <property name="text">
+                 <string>Charge current setting</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="PyDMLabel" name="chargeSetting">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:CHARGE_CURRENT:SET_RBV</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="mainsLabel">
+                <property name="text">
+                 <string>Mains mode</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="PyDMLabel" name="mains">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:STATUS:MAINS</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="0">
+               <widget class="QLabel" name="batteryModeLabel">
+                <property name="text">
+                 <string>Battery mode</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="1">
+               <widget class="PyDMLabel" name="batteryMode">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:STATUS:BATTERY</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="0">
+               <widget class="QLabel" name="outputLabel">
+                <property name="text">
+                 <string>UPS output</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="1">
+               <widget class="PyDMLabel" name="output">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:STATUS:OUTPUT</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="0">
+               <widget class="QLabel" name="chargerLabel">
+                <property name="text">
+                 <string>Charger</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="1">
+               <widget class="PyDMLabel" name="charger">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:STATUS:CHARGER</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="0">
+               <widget class="QLabel" name="batteryPresentLabel">
+                <property name="text">
+                 <string>Battery presence</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="1">
+               <widget class="PyDMLabel" name="batteryPresent">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:STATUS:BATTERY_PRESENT</string>
+                </property>
+               </widget>
+              </item>
+              <item row="8" column="0">
+               <widget class="QLabel" name="batCommLabel">
+                <property name="text">
+                 <string>Battery communication</string>
+                </property>
+               </widget>
+              </item>
+              <item row="8" column="1">
+               <widget class="PyDMLabel" name="batComm">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:STATUS:BAT_COMM</string>
+                </property>
+               </widget>
+              </item>
+              <item row="9" column="0">
+               <widget class="QLabel" name="alarmLabel">
+                <property name="text">
+                 <string>Battery alarm</string>
+                </property>
+               </widget>
+              </item>
+              <item row="9" column="1">
+               <widget class="PyDMLabel" name="alarm">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:BATTERY</string>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="0">
+               <widget class="QLabel" name="deviceAlarmLabel">
+                <property name="text">
+                 <string>Device failure</string>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="1">
+               <widget class="PyDMLabel" name="deviceAlarm">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:DEVICE</string>
+                </property>
+               </widget>
+              </item>
+              <item row="11" column="0">
+               <widget class="QLabel" name="warningLabel">
+                <property name="text">
+                 <string>Battery warning</string>
+                </property>
+               </widget>
+              </item>
+              <item row="11" column="1">
+               <widget class="PyDMLabel" name="warning">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:BATTERY</string>
+                </property>
+               </widget>
+              </item>
+              <item row="15" column="0">
+               <widget class="QLabel" name="fuseLabel">
+                <property name="text">
+                 <string>Battery fuse</string>
+                </property>
+               </widget>
+              </item>
+              <item row="15" column="1">
+               <widget class="PyDMLabel" name="fuse">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:MODULE:FUSE</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="countersGroup">
+             <property name="title">
+              <string>Counters</string>
+             </property>
+             <layout class="QFormLayout" name="countersForm">
+              <property name="fieldGrowthPolicy">
+               <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+              </property>
+              <property name="rowWrapPolicy">
+               <enum>QFormLayout::WrapLongRows</enum>
+              </property>
+              <property name="verticalSpacing">
+               <number>10</number>
+              </property>
+              <item row="2" column="0">
+               <widget class="QLabel" name="opTimeLabel">
+                <property name="text">
+                 <string>Operation time</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="PyDMLabel" name="opTime">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:COUNT:OPERATION_TIME</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="0">
+               <widget class="QLabel" name="startsLabel">
+                <property name="text">
+                 <string>Starts</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="1">
+               <widget class="PyDMLabel" name="starts">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:COUNT:STARTS</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="0">
+               <widget class="QLabel" name="eventsLabel">
+                <property name="text">
+                 <string>Battery events</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="1">
+               <widget class="PyDMLabel" name="events">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:COUNT:BAT_EVENTS</string>
+                </property>
+               </widget>
+              </item>
+              <item row="8" column="0">
+               <widget class="QLabel" name="batTimeLabel">
+                <property name="text">
+                 <string>Battery time</string>
+                </property>
+               </widget>
+              </item>
+              <item row="8" column="1">
+               <widget class="PyDMLabel" name="batTime">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:COUNT:BAT_TIME</string>
+                </property>
+               </widget>
+              </item>
+              <item row="9" column="1">
+               <widget class="PyDMLabel" name="lifetime">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:NOMINAL_LIFETIME</string>
+                </property>
+               </widget>
+              </item>
+              <item row="9" column="0">
+               <widget class="QLabel" name="lifetimeLabel">
+                <property name="text">
+                 <string>Nominal lifetime</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="batteryLimitsGroup">
+             <property name="toolTip">
+              <string>Battery 1 parameters are documented as read-only. Controller setpoints on the UPS settings tab are separate registers, not writable counterparts of these module values.</string>
+             </property>
+             <property name="title">
+              <string>Battery module parameters (read-only)</string>
+             </property>
+             <layout class="QFormLayout" name="batteryLimitsForm">
+              <property name="fieldGrowthPolicy">
+               <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+              </property>
+              <property name="rowWrapPolicy">
+               <enum>QFormLayout::WrapLongRows</enum>
+              </property>
+              <property name="verticalSpacing">
+               <number>10</number>
+              </property>
+              <item row="4" column="0">
+               <widget class="QLabel" name="chargeMaxLabel">
+                <property name="text">
+                 <string>Maximum charge current</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="1">
+               <widget class="PyDMLabel" name="chargeMax">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:CHARGE_CURRENT_MAX</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="0">
+               <widget class="QLabel" name="absorptionLabel">
+                <property name="text">
+                 <string>Absorption voltage</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="1">
+               <widget class="PyDMLabel" name="absorption">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:ABSORPTION_VOLTAGE</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="0">
+               <widget class="QLabel" name="chargeEndLabel">
+                <property name="text">
+                 <string>Charge end voltage</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="1">
+               <widget class="PyDMLabel" name="chargeEnd">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:CHARGE_END_VOLTAGE</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="0">
+               <widget class="QLabel" name="chargeCoeffLabel">
+                <property name="text">
+                 <string>Charge temperature coefficient</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="1">
+               <widget class="PyDMLabel" name="chargeCoeff">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:CHARGE_TEMP_COEFF</string>
+                </property>
+               </widget>
+              </item>
+              <item row="8" column="0">
+               <widget class="QLabel" name="dischargeEndLabel">
+                <property name="text">
+                 <string>Discharge end voltage</string>
+                </property>
+               </widget>
+              </item>
+              <item row="8" column="1">
+               <widget class="PyDMLabel" name="dischargeEnd">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:DISCHARGE_END_VOLTAGE</string>
+                </property>
+               </widget>
+              </item>
+              <item row="9" column="0">
+               <widget class="QLabel" name="dischargeMaxLabel">
+                <property name="text">
+                 <string>Maximum discharge current</string>
+                </property>
+               </widget>
+              </item>
+              <item row="9" column="1">
+               <widget class="PyDMLabel" name="dischargeMax">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:DISCHARGE_CURRENT_MAX</string>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="0">
+               <widget class="QLabel" name="resistanceLabel">
+                <property name="text">
+                 <string>Nominal resistance</string>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="1">
+               <widget class="PyDMLabel" name="resistance">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:NOMINAL_RESISTANCE</string>
+                </property>
+               </widget>
+              </item>
+              <item row="11" column="0">
+               <widget class="QLabel" name="capacityLabel">
+                <property name="text">
+                 <string>Nominal capacity</string>
+                </property>
+               </widget>
+              </item>
+              <item row="11" column="1">
+               <widget class="PyDMLabel" name="capacity">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:NOMINAL_CAPACITY</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <spacer name="liveSpacer">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>0</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="settingsTab">
+      <attribute name="title">
+       <string>UPS settings</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="settingsTabLayout">
+       <item>
+        <widget class="QScrollArea" name="settingsScroll">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="horizontalScrollBarPolicy">
+          <enum>Qt::ScrollBarAlwaysOff</enum>
+         </property>
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="settingsContents">
+          <property name="geometry">
+           <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>790</width>
+            <height>1192</height>
+           </rect>
+          </property>
+          <layout class="QVBoxLayout" name="settingsLayout">
+           <item>
+            <widget class="QGroupBox" name="localTempLimitsGroup">
+             <property name="toolTip">
+              <string>IOC-only limits in degC. Set both limits; low must be less than high. These do not change UPS controller settings.</string>
+             </property>
+             <property name="title">
+              <string>Temperature alarm limits</string>
+             </property>
+             <layout class="QFormLayout" name="localTempLimitsForm">
+              <item row="0" column="0">
+               <widget class="QLabel" name="localTempLowLabel">
+                <property name="text">
+                 <string>Battery low temperature limit</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="PyDMLineEdit" name="localTempLow">
+                <property name="toolTip">
+                 <string>Press Enter to set the IOC-only low limit in degC.</string>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">background-color: rgb(238, 238, 238)</string>
+                </property>
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:TEMP:LOW</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="localTempHighLabel">
+                <property name="text">
+                 <string>Battery high temperature limit</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="PyDMLineEdit" name="localTempHigh">
+                <property name="toolTip">
+                 <string>Press Enter to set the IOC-only high limit in degC.</string>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">background-color: rgb(238, 238, 238)</string>
+                </property>
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:TEMP:HIGH</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="localUpsTempLowLabel">
+                <property name="text">
+                 <string>UPS low temperature limit</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="PyDMLineEdit" name="localUpsTempLow">
+                <property name="toolTip">
+                 <string>Press Enter to set the IOC-only UPS low limit in degC.</string>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">background-color: rgb(238, 238, 238)</string>
+                </property>
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:TEMP:LOW</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="localUpsTempHighLabel">
+                <property name="text">
+                 <string>UPS high temperature limit</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="PyDMLineEdit" name="localUpsTempHigh">
+                <property name="toolTip">
+                 <string>Press Enter to set the IOC-only UPS high limit in degC.</string>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">background-color: rgb(238, 238, 238)</string>
+                </property>
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:TEMP:HIGH</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="settingsGroup">
+             <property name="title">
+              <string>UPS settings (setpoint | readback)</string>
+             </property>
+             <layout class="QFormLayout" name="settingsForm">
+              <property name="fieldGrowthPolicy">
+               <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+              </property>
+              <property name="rowWrapPolicy">
+               <enum>QFormLayout::WrapLongRows</enum>
+              </property>
+              <property name="verticalSpacing">
+               <number>10</number>
+              </property>
+              <item row="0" column="0">
+               <widget class="QLabel" name="settings0Label">
+                <property name="text">
+                 <string>UPS charge current</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <layout class="QHBoxLayout" name="settings0Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="settings0Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 0.2 to 3 A.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CHARGE_CURRENT:SET</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="settings0Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CHARGE_CURRENT:SET_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="settings1Label">
+                <property name="text">
+                 <string>UPS absorption voltage</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <layout class="QHBoxLayout" name="settings1Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="settings1Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 2.5 to 32 V.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:ABSORPTION_VOLTAGE</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="settings1Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:ABSORPTION_VOLTAGE_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="settings2Label">
+                <property name="text">
+                 <string>UPS charge end voltage</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <layout class="QHBoxLayout" name="settings2Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="settings2Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 2.5 to 32 V.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:CHARGE_END_VOLTAGE</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="settings2Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:CHARGE_END_VOLTAGE_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="4" column="0">
+               <widget class="QLabel" name="settings4Label">
+                <property name="text">
+                 <string>UPS discharge end voltage</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="1">
+               <layout class="QHBoxLayout" name="settings4Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="settings4Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 1.8 to 24 V.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:DISCHARGE_END_VOLTAGE</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="settings4Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:DISCHARGE_END_VOLTAGE_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="5" column="0">
+               <widget class="QLabel" name="settings5Label">
+                <property name="text">
+                 <string>Input switching threshold min</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="1">
+               <layout class="QHBoxLayout" name="settings5Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="settings5Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 1.8 to 30 V.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:INPUT_VOLTAGE_MIN</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="settings5Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:INPUT_VOLTAGE_MIN_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="6" column="0">
+               <widget class="QLabel" name="settings6Label">
+                <property name="text">
+                 <string>Input switching threshold max</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="1">
+               <layout class="QHBoxLayout" name="settings6Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="settings6Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 2 to 32 V.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:INPUT_VOLTAGE_MAX</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="settings6Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:INPUT_VOLTAGE_MAX_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="7" column="0">
+               <widget class="QLabel" name="settings7Label">
+                <property name="text">
+                 <string>Return to mains time</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="1">
+               <layout class="QHBoxLayout" name="settings7Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="settings7Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 0 to 60 s.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:MAINS_RETURN_TIME</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="settings7Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:MAINS_RETURN_TIME_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="8" column="0">
+               <widget class="QLabel" name="settings8Label">
+                <property name="text">
+                 <string>Custom buffer time</string>
+                </property>
+               </widget>
+              </item>
+              <item row="8" column="1">
+               <layout class="QHBoxLayout" name="settings8Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="settings8Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 3 to 65535 s.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:BUFFER_TIME</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="settings8Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:BUFFER_TIME_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="9" column="0">
+               <widget class="QLabel" name="settings9Label">
+                <property name="text">
+                 <string>Battery mode shutdown delay</string>
+                </property>
+               </widget>
+              </item>
+              <item row="9" column="1">
+               <layout class="QHBoxLayout" name="settings9Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="settings9Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 5 to 65535 s.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:SHUTDOWN_DELAY1</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="settings9Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:SHUTDOWN_DELAY1_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="10" column="0">
+               <widget class="QLabel" name="settings12Label">
+                <property name="text">
+                 <string>PC mode shutdown time</string>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="1">
+               <layout class="QHBoxLayout" name="settings12Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="settings12Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 1 to 3600 s.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:SHUTDOWN_TIME</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="settings12Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:SHUTDOWN_TIME_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="11" column="0">
+               <widget class="QLabel" name="settings15Label">
+                <property name="text">
+                 <string>Buffer ready threshold</string>
+                </property>
+               </widget>
+              </item>
+              <item row="11" column="1">
+               <layout class="QHBoxLayout" name="settings15Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="settings15Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 0 to 100 %.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:BUFFER_READY</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="settings15Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:BUFFER_READY_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="12" column="0">
+               <widget class="QLabel" name="settings16Label">
+                <property name="text">
+                 <string>Usable battery capacity</string>
+                </property>
+               </widget>
+              </item>
+              <item row="12" column="1">
+               <layout class="QHBoxLayout" name="settings16Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="settings16Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 20 to 50 %.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:USABLE_CAPACITY</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="settings16Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:USABLE_CAPACITY_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="thresholdsGroup">
+             <property name="title">
+              <string>Alarm and warning settings (setpoint | readback)</string>
+             </property>
+             <layout class="QFormLayout" name="thresholdsForm">
+              <property name="fieldGrowthPolicy">
+               <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+              </property>
+              <property name="rowWrapPolicy">
+               <enum>QFormLayout::WrapLongRows</enum>
+              </property>
+              <property name="verticalSpacing">
+               <number>10</number>
+              </property>
+              <item row="0" column="0">
+               <widget class="QLabel" name="thresholds0Label">
+                <property name="text">
+                 <string>Battery replacement alarm time</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <layout class="QHBoxLayout" name="thresholds0Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="thresholds0Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 90 to 9125 days.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:REPLACE_TIME</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="thresholds0Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:REPLACE_TIME_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="thresholds1Label">
+                <property name="text">
+                 <string>SOC alarm voltage</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <layout class="QHBoxLayout" name="thresholds1Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="thresholds1Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 18 to 30 V.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:ALARM:SOC_VOLTAGE</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="thresholds1Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:ALARM:SOC_VOLTAGE_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="thresholds2Label">
+                <property name="text">
+                 <string>SOC alarm percentage</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <layout class="QHBoxLayout" name="thresholds2Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="thresholds2Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 1 to 100 %.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:ALARM:SOC</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="thresholds2Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:ALARM:SOC_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="thresholds3Label">
+                <property name="text">
+                 <string>SOC alarm time</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <layout class="QHBoxLayout" name="thresholds3Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="thresholds3Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 1 to 60 min.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:ALARM:SOC_TIME</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="thresholds3Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:ALARM:SOC_TIME_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="4" column="0">
+               <widget class="QLabel" name="thresholds4Label">
+                <property name="text">
+                 <string>SOH alarm percentage</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="1">
+               <layout class="QHBoxLayout" name="thresholds4Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="thresholds4Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 1 to 100 %.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:ALARM:SOH</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="thresholds4Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:ALARM:SOH_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="5" column="0">
+               <widget class="QLabel" name="thresholds5Label">
+                <property name="text">
+                 <string>SOH alarm time</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="1">
+               <layout class="QHBoxLayout" name="thresholds5Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="thresholds5Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 30 to 365 days.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:ALARM:SOH_TIME</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="thresholds5Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:ALARM:SOH_TIME_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="6" column="0">
+               <widget class="QLabel" name="thresholds6Label">
+                <property name="text">
+                 <string>SOC warning voltage</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="1">
+               <layout class="QHBoxLayout" name="thresholds6Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="thresholds6Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 18 to 30 V.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:WARNING:SOC_VOLTAGE</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="thresholds6Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:WARNING:SOC_VOLTAGE_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="7" column="0">
+               <widget class="QLabel" name="thresholds7Label">
+                <property name="text">
+                 <string>SOC warning percentage</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="1">
+               <layout class="QHBoxLayout" name="thresholds7Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="thresholds7Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 1 to 100 %.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:WARNING:SOC</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="thresholds7Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:WARNING:SOC_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="8" column="0">
+               <widget class="QLabel" name="thresholds8Label">
+                <property name="text">
+                 <string>SOC warning time</string>
+                </property>
+               </widget>
+              </item>
+              <item row="8" column="1">
+               <layout class="QHBoxLayout" name="thresholds8Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="thresholds8Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 1 to 60 min.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:WARNING:SOC_TIME</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="thresholds8Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:WARNING:SOC_TIME_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="9" column="0">
+               <widget class="QLabel" name="thresholds9Label">
+                <property name="text">
+                 <string>SOH warning percentage</string>
+                </property>
+               </widget>
+              </item>
+              <item row="9" column="1">
+               <layout class="QHBoxLayout" name="thresholds9Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="thresholds9Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 1 to 100 %.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:WARNING:SOH</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="thresholds9Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:WARNING:SOH_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="10" column="0">
+               <widget class="QLabel" name="thresholds10Label">
+                <property name="text">
+                 <string>SOH warning time</string>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="1">
+               <layout class="QHBoxLayout" name="thresholds10Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="thresholds10Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 30 to 365 days.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:WARNING:SOH_TIME</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="thresholds10Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:WARNING:SOH_TIME_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="11" column="0">
+               <widget class="QLabel" name="thresholds11Label">
+                <property name="text">
+                 <string>Battery delta temperature warning</string>
+                </property>
+               </widget>
+              </item>
+              <item row="11" column="1">
+               <layout class="QHBoxLayout" name="thresholds11Layout" stretch="1,1">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <widget class="PyDMLineEdit" name="thresholds11Set">
+                  <property name="toolTip">
+                   <string>Press Enter to write. Range: 5 to 40 K.</string>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">background-color: rgb(238, 238, 238)</string>
+                  </property>
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:WARNING:DELTA_TEMP</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="PyDMLabel" name="thresholds11Readback">
+                  <property name="showUnits" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alarmSensitiveContent" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <property name="channel" stdset="0">
+                   <string>ca://${BASE}:CONFIG:WARNING:DELTA_TEMP_RBV</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <spacer name="settingsSpacer">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>0</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="thresholdsTab">
+      <attribute name="title">
+       <string>Alarms and warnings</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="thresholdsTabLayout">
+       <item>
+        <widget class="QScrollArea" name="thresholdsScroll">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="horizontalScrollBarPolicy">
+          <enum>Qt::ScrollBarAlwaysOff</enum>
+         </property>
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="thresholdsContents">
+          <property name="geometry">
+           <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>790</width>
+            <height>1977</height>
+           </rect>
+          </property>
+          <layout class="QVBoxLayout" name="thresholdsLayout">
+           <item>
+            <widget class="QGroupBox" name="alarmStatusGroup">
+             <property name="title">
+              <string>Active alarms (read-only)</string>
+             </property>
+             <layout class="QFormLayout" name="alarmStatusForm">
+              <property name="fieldGrowthPolicy">
+               <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+              </property>
+              <property name="rowWrapPolicy">
+               <enum>QFormLayout::WrapLongRows</enum>
+              </property>
+              <property name="verticalSpacing">
+               <number>10</number>
+              </property>
+              <item row="0" column="0">
+               <widget class="QLabel" name="alarmStatus0Label">
+                <property name="text">
+                 <string>Battery collective alarm</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="PyDMLabel" name="alarmStatus0">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:BATTERY</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="alarmStatus1Label">
+                <property name="text">
+                 <string>Device collective failure</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="PyDMLabel" name="alarmStatus1">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:DEVICE</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="alarmStatus2Label">
+                <property name="text">
+                 <string>Replace battery</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="PyDMLabel" name="alarmStatus2">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:REPLACE</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="alarmStatus3Label">
+                <property name="text">
+                 <string>Battery not detected</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="PyDMLabel" name="alarmStatus3">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:NOT_DETECTED</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="0">
+               <widget class="QLabel" name="alarmStatus4Label">
+                <property name="text">
+                 <string>Battery fuse check failed</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="1">
+               <widget class="PyDMLabel" name="alarmStatus4">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:FUSE</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="0">
+               <widget class="QLabel" name="alarmStatus5Label">
+                <property name="text">
+                 <string>Inconsistent battery technologies</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="1">
+               <widget class="PyDMLabel" name="alarmStatus5">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:TECHNOLOGY</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="0">
+               <widget class="QLabel" name="alarmStatus6Label">
+                <property name="text">
+                 <string>Battery temperature outside limits</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="1">
+               <widget class="PyDMLabel" name="alarmStatus6">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:TEMPERATURE</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="0">
+               <widget class="QLabel" name="alarmStatus7Label">
+                <property name="text">
+                 <string>Initial battery quality test failed</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="1">
+               <widget class="PyDMLabel" name="alarmStatus7">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:QUALITY_TEST</string>
+                </property>
+               </widget>
+              </item>
+              <item row="8" column="0">
+               <widget class="QLabel" name="alarmStatus8Label">
+                <property name="text">
+                 <string>Discharge reference test failed</string>
+                </property>
+               </widget>
+              </item>
+              <item row="8" column="1">
+               <widget class="PyDMLabel" name="alarmStatus8">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:REFERENCE_TEST</string>
+                </property>
+               </widget>
+              </item>
+              <item row="9" column="0">
+               <widget class="QLabel" name="alarmStatus9Label">
+                <property name="text">
+                 <string>Battery discharge test failed</string>
+                </property>
+               </widget>
+              </item>
+              <item row="9" column="1">
+               <widget class="PyDMLabel" name="alarmStatus9">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:DISCHARGE_TEST</string>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="0">
+               <widget class="QLabel" name="alarmStatus10Label">
+                <property name="text">
+                 <string>Battery voltage low during charging</string>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="1">
+               <widget class="PyDMLabel" name="alarmStatus10">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:CHARGING_VOLTAGE</string>
+                </property>
+               </widget>
+              </item>
+              <item row="11" column="0">
+               <widget class="QLabel" name="alarmStatus11Label">
+                <property name="text">
+                 <string>Charging time exceeded</string>
+                </property>
+               </widget>
+              </item>
+              <item row="11" column="1">
+               <widget class="PyDMLabel" name="alarmStatus11">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:CHARGING_TIME</string>
+                </property>
+               </widget>
+              </item>
+              <item row="12" column="0">
+               <widget class="QLabel" name="alarmStatus12Label">
+                <property name="text">
+                 <string>Battery block voltages differ</string>
+                </property>
+               </widget>
+              </item>
+              <item row="12" column="1">
+               <widget class="PyDMLabel" name="alarmStatus12">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:BLOCK_VOLTAGES</string>
+                </property>
+               </widget>
+              </item>
+              <item row="13" column="0">
+               <widget class="QLabel" name="alarmStatus13Label">
+                <property name="text">
+                 <string>Capacity test below 80 percent</string>
+                </property>
+               </widget>
+              </item>
+              <item row="13" column="1">
+               <widget class="PyDMLabel" name="alarmStatus13">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:CAPACITY_TEST</string>
+                </property>
+               </widget>
+              </item>
+              <item row="14" column="0">
+               <widget class="QLabel" name="alarmStatus14Label">
+                <property name="text">
+                 <string>Capacity test below selected runtime</string>
+                </property>
+               </widget>
+              </item>
+              <item row="14" column="1">
+               <widget class="PyDMLabel" name="alarmStatus14">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:RUNTIME_TEST</string>
+                </property>
+               </widget>
+              </item>
+              <item row="15" column="0">
+               <widget class="QLabel" name="alarmStatus15Label">
+                <property name="text">
+                 <string>SOH below alarm threshold</string>
+                </property>
+               </widget>
+              </item>
+              <item row="15" column="1">
+               <widget class="PyDMLabel" name="alarmStatus15">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:SOH</string>
+                </property>
+               </widget>
+              </item>
+              <item row="16" column="0">
+               <widget class="QLabel" name="alarmStatus16Label">
+                <property name="text">
+                 <string>Remaining lifetime below threshold</string>
+                </property>
+               </widget>
+              </item>
+              <item row="16" column="1">
+               <widget class="PyDMLabel" name="alarmStatus16">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:LIFETIME</string>
+                </property>
+               </widget>
+              </item>
+              <item row="17" column="0">
+               <widget class="QLabel" name="alarmStatus17Label">
+                <property name="text">
+                 <string>User replacement time reached</string>
+                </property>
+               </widget>
+              </item>
+              <item row="17" column="1">
+               <widget class="PyDMLabel" name="alarmStatus17">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:REPLACE_TIME</string>
+                </property>
+               </widget>
+              </item>
+              <item row="18" column="0">
+               <widget class="QLabel" name="alarmStatus18Label">
+                <property name="text">
+                 <string>Battery discharged collective alarm</string>
+                </property>
+               </widget>
+              </item>
+              <item row="18" column="1">
+               <widget class="PyDMLabel" name="alarmStatus18">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:DISCHARGED</string>
+                </property>
+               </widget>
+              </item>
+              <item row="19" column="0">
+               <widget class="QLabel" name="alarmStatus19Label">
+                <property name="text">
+                 <string>Voltage below alarm threshold</string>
+                </property>
+               </widget>
+              </item>
+              <item row="19" column="1">
+               <widget class="PyDMLabel" name="alarmStatus19">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:VOLTAGE</string>
+                </property>
+               </widget>
+              </item>
+              <item row="20" column="0">
+               <widget class="QLabel" name="alarmStatus20Label">
+                <property name="text">
+                 <string>SOC below alarm threshold</string>
+                </property>
+               </widget>
+              </item>
+              <item row="20" column="1">
+               <widget class="PyDMLabel" name="alarmStatus20">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:SOC</string>
+                </property>
+               </widget>
+              </item>
+              <item row="21" column="0">
+               <widget class="QLabel" name="alarmStatus21Label">
+                <property name="text">
+                 <string>Runtime below alarm threshold</string>
+                </property>
+               </widget>
+              </item>
+              <item row="21" column="1">
+               <widget class="PyDMLabel" name="alarmStatus21">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:TIME</string>
+                </property>
+               </widget>
+              </item>
+              <item row="22" column="0">
+               <widget class="QLabel" name="alarmStatus22Label">
+                <property name="text">
+                 <string>Output 1 failure</string>
+                </property>
+               </widget>
+              </item>
+              <item row="22" column="1">
+               <widget class="PyDMLabel" name="alarmStatus22">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:OUTPUT1</string>
+                </property>
+               </widget>
+              </item>
+              <item row="23" column="0">
+               <widget class="QLabel" name="alarmStatus23Label">
+                <property name="text">
+                 <string>Output 2 failure</string>
+                </property>
+               </widget>
+              </item>
+              <item row="23" column="1">
+               <widget class="PyDMLabel" name="alarmStatus23">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:OUTPUT2</string>
+                </property>
+               </widget>
+              </item>
+              <item row="24" column="0">
+               <widget class="QLabel" name="alarmStatus24Label">
+                <property name="text">
+                 <string>Charger internal test failed</string>
+                </property>
+               </widget>
+              </item>
+              <item row="24" column="1">
+               <widget class="PyDMLabel" name="alarmStatus24">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:CHARGER</string>
+                </property>
+               </widget>
+              </item>
+              <item row="25" column="0">
+               <widget class="QLabel" name="alarmStatus25Label">
+                <property name="text">
+                 <string>Internal measurement fault</string>
+                </property>
+               </widget>
+              </item>
+              <item row="25" column="1">
+               <widget class="PyDMLabel" name="alarmStatus25">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:MEASUREMENT</string>
+                </property>
+               </widget>
+              </item>
+              <item row="26" column="0">
+               <widget class="QLabel" name="alarmStatus26Label">
+                <property name="text">
+                 <string>Component overheated</string>
+                </property>
+               </widget>
+              </item>
+              <item row="26" column="1">
+               <widget class="PyDMLabel" name="alarmStatus26">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:OVERHEATED</string>
+                </property>
+               </widget>
+              </item>
+              <item row="27" column="0">
+               <widget class="QLabel" name="alarmStatus27Label">
+                <property name="text">
+                 <string>Service mode active</string>
+                </property>
+               </widget>
+              </item>
+              <item row="27" column="1">
+               <widget class="PyDMLabel" name="alarmStatus27">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:ALARM:SERVICE</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="warningStatusGroup">
+             <property name="title">
+              <string>Active warnings (read-only)</string>
+             </property>
+             <layout class="QFormLayout" name="warningStatusForm">
+              <property name="fieldGrowthPolicy">
+               <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+              </property>
+              <property name="rowWrapPolicy">
+               <enum>QFormLayout::WrapLongRows</enum>
+              </property>
+              <property name="verticalSpacing">
+               <number>10</number>
+              </property>
+              <item row="0" column="0">
+               <widget class="QLabel" name="warningStatus0Label">
+                <property name="text">
+                 <string>Battery collective warning</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="PyDMLabel" name="warningStatus0">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:BATTERY</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="warningStatus1Label">
+                <property name="text">
+                 <string>Device function collective warning</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="PyDMLabel" name="warningStatus1">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:DEVICE</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="warningStatus2Label">
+                <property name="text">
+                 <string>Battery communication fault</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="PyDMLabel" name="warningStatus2">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:COMMUNICATION</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="warningStatus3Label">
+                <property name="text">
+                 <string>Service ended without battery change</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="PyDMLabel" name="warningStatus3">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:NO_REPLACEMENT</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="0">
+               <widget class="QLabel" name="warningStatus4Label">
+                <property name="text">
+                 <string>Battery count differs from configured</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="1">
+               <widget class="PyDMLabel" name="warningStatus4">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:BATTERY_COUNT</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="0">
+               <widget class="QLabel" name="warningStatus5Label">
+                <property name="text">
+                 <string>Battery outside nominal temperature</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="1">
+               <widget class="PyDMLabel" name="warningStatus5">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:TEMPERATURE</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="0">
+               <widget class="QLabel" name="warningStatus6Label">
+                <property name="text">
+                 <string>Additional battery detected</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="1">
+               <widget class="PyDMLabel" name="warningStatus6">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:EXTRA_BATTERY</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="0">
+               <widget class="QLabel" name="warningStatus7Label">
+                <property name="text">
+                 <string>Inconsistent battery capacities</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="1">
+               <widget class="PyDMLabel" name="warningStatus7">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:CAPACITIES</string>
+                </property>
+               </widget>
+              </item>
+              <item row="8" column="0">
+               <widget class="QLabel" name="warningStatus8Label">
+                <property name="text">
+                 <string>Battery capacity too high</string>
+                </property>
+               </widget>
+              </item>
+              <item row="8" column="1">
+               <widget class="PyDMLabel" name="warningStatus8">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:CAPACITY_HIGH</string>
+                </property>
+               </widget>
+              </item>
+              <item row="9" column="0">
+               <widget class="QLabel" name="warningStatus9Label">
+                <property name="text">
+                 <string>Battery capacity too small</string>
+                </property>
+               </widget>
+              </item>
+              <item row="9" column="1">
+               <widget class="PyDMLabel" name="warningStatus9">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:CAPACITY_LOW</string>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="0">
+               <widget class="QLabel" name="warningStatus10Label">
+                <property name="text">
+                 <string>Battery module temperatures differ</string>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="1">
+               <widget class="PyDMLabel" name="warningStatus10">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:DELTA_TEMP</string>
+                </property>
+               </widget>
+              </item>
+              <item row="11" column="0">
+               <widget class="QLabel" name="warningStatus11Label">
+                <property name="text">
+                 <string>SOH below warning threshold</string>
+                </property>
+               </widget>
+              </item>
+              <item row="11" column="1">
+               <widget class="PyDMLabel" name="warningStatus11">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:SOH</string>
+                </property>
+               </widget>
+              </item>
+              <item row="12" column="0">
+               <widget class="QLabel" name="warningStatus12Label">
+                <property name="text">
+                 <string>Remaining lifetime below threshold</string>
+                </property>
+               </widget>
+              </item>
+              <item row="12" column="1">
+               <widget class="PyDMLabel" name="warningStatus12">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:LIFETIME</string>
+                </property>
+               </widget>
+              </item>
+              <item row="13" column="0">
+               <widget class="QLabel" name="warningStatus13Label">
+                <property name="text">
+                 <string>User counter end value reached</string>
+                </property>
+               </widget>
+              </item>
+              <item row="13" column="1">
+               <widget class="PyDMLabel" name="warningStatus13">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:USER_COUNTER</string>
+                </property>
+               </widget>
+              </item>
+              <item row="14" column="0">
+               <widget class="QLabel" name="warningStatus14Label">
+                <property name="text">
+                 <string>Battery discharged collective warning</string>
+                </property>
+               </widget>
+              </item>
+              <item row="14" column="1">
+               <widget class="PyDMLabel" name="warningStatus14">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:DISCHARGED</string>
+                </property>
+               </widget>
+              </item>
+              <item row="15" column="0">
+               <widget class="QLabel" name="warningStatus15Label">
+                <property name="text">
+                 <string>Voltage below warning threshold</string>
+                </property>
+               </widget>
+              </item>
+              <item row="15" column="1">
+               <widget class="PyDMLabel" name="warningStatus15">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:VOLTAGE</string>
+                </property>
+               </widget>
+              </item>
+              <item row="16" column="0">
+               <widget class="QLabel" name="warningStatus16Label">
+                <property name="text">
+                 <string>SOC below warning threshold</string>
+                </property>
+               </widget>
+              </item>
+              <item row="16" column="1">
+               <widget class="PyDMLabel" name="warningStatus16">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:SOC</string>
+                </property>
+               </widget>
+              </item>
+              <item row="17" column="0">
+               <widget class="QLabel" name="warningStatus17Label">
+                <property name="text">
+                 <string>Runtime below warning threshold</string>
+                </property>
+               </widget>
+              </item>
+              <item row="17" column="1">
+               <widget class="PyDMLabel" name="warningStatus17">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:TIME</string>
+                </property>
+               </widget>
+              </item>
+              <item row="18" column="0">
+               <widget class="QLabel" name="warningStatus18Label">
+                <property name="text">
+                 <string>Extra charger communication fault</string>
+                </property>
+               </widget>
+              </item>
+              <item row="18" column="1">
+               <widget class="PyDMLabel" name="warningStatus18">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:EXTRA_CHARGER</string>
+                </property>
+               </widget>
+              </item>
+              <item row="19" column="0">
+               <widget class="QLabel" name="warningStatus19Label">
+                <property name="text">
+                 <string>Host communication fault</string>
+                </property>
+               </widget>
+              </item>
+              <item row="19" column="1">
+               <widget class="PyDMLabel" name="warningStatus19">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:HOST</string>
+                </property>
+               </widget>
+              </item>
+              <item row="20" column="0">
+               <widget class="QLabel" name="warningStatus20Label">
+                <property name="text">
+                 <string>Remote input connected to ground</string>
+                </property>
+               </widget>
+              </item>
+              <item row="20" column="1">
+               <widget class="PyDMLabel" name="warningStatus20">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:REMOTE</string>
+                </property>
+               </widget>
+              </item>
+              <item row="21" column="0">
+               <widget class="QLabel" name="warningStatus21Label">
+                <property name="text">
+                 <string>Button or mode selector deactivated</string>
+                </property>
+               </widget>
+              </item>
+              <item row="21" column="1">
+               <widget class="PyDMLabel" name="warningStatus21">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:CONTROLS</string>
+                </property>
+               </widget>
+              </item>
+              <item row="22" column="0">
+               <widget class="QLabel" name="warningStatus22Label">
+                <property name="text">
+                 <string>Outside ambient specification</string>
+                </property>
+               </widget>
+              </item>
+              <item row="22" column="1">
+               <widget class="PyDMLabel" name="warningStatus22">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:AMBIENT</string>
+                </property>
+               </widget>
+              </item>
+              <item row="23" column="0">
+               <widget class="QLabel" name="warningStatus23Label">
+                <property name="text">
+                 <string>External charger disabled</string>
+                </property>
+               </widget>
+              </item>
+              <item row="23" column="1">
+               <widget class="PyDMLabel" name="warningStatus23">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:EXTERNAL_CHARGER</string>
+                </property>
+               </widget>
+              </item>
+              <item row="24" column="0">
+               <widget class="QLabel" name="warningStatus24Label">
+                <property name="text">
+                 <string>Battery capacity test active</string>
+                </property>
+               </widget>
+              </item>
+              <item row="24" column="1">
+               <widget class="PyDMLabel" name="warningStatus24">
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:WARNING:CAPACITY_TEST</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <spacer name="thresholdsSpacer">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>0</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>PyDMLabel</class>
+   <extends>QLabel</extends>
+   <header>pydm.widgets.label</header>
+  </customwidget>
+  <customwidget>
+   <class>PyDMByteIndicator</class>
+   <extends>QWidget</extends>
+   <header>pydm.widgets.byte</header>
+  </customwidget>
+  <customwidget>
+   <class>PyDMDrawingCircle</class>
+   <extends>QWidget</extends>
+   <header>pydm.widgets.drawing</header>
+  </customwidget>
+  <customwidget>
+   <class>PyDMLineEdit</class>
+   <extends>QLineEdit</extends>
+   <header>pydm.widgets.line_edit</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

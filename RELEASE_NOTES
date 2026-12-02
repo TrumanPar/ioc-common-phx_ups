@@ -1,1 +1,41 @@
-TODO: Add notes on each release
+Unreleased
+----------
+- Modbus TCP diagnostics and writable UPS settings with _RBV counterparts.
+- Engineering-unit PVs with native-unit _RAW companions.
+- PyDM diagnostics screen and archive lists for all UPS PVs.
+- Removed all-ones logged measurements and user counters.
+- Excluded the conductance-test interval from configuration controls.
+- Decoded operating, interface, alarm/warning and battery fuse states.
+- Merged counters into live diagnostics and renamed UPS details.
+- Removed low-current end voltage and four controller battery settings.
+- Made raw parameter/output/function masks read-only on the screen.
+- Autosave-backed startup writes for all 39 setpoints, including both names.
+- Pass-1 restore before PINI processing; undefined/out-of-range outputs blocked.
+- Removed the custom C startup alarm hook.
+- Simplified live-screen controls and I/O labels; hidden diagnostics remain
+  available as PVs and in the archive list.
+- Alarm/warning states use OK, ERROR and WARNING; clarified startup, control
+  enables and battery-delay timer states.
+- Replaced separate LED text readbacks with one status lamp and a five-segment
+  battery icon; hid service-button status/enable indicators on the screen.
+- Hid delay 2/3 running flags while retaining their PVs and settings.
+- Removed all Boost indicators from the screen; underlying PVs are unchanged.
+- Made alarm readback labels use black text on severity-colored backgrounds
+  for readable warnings, failures, invalid values and disconnected channels.
+- Standardized Yes/No, ready-to-buffer and DI/DO enums to False/True without
+  changing bit mappings or alarm severities.
+- Moved Digital I/O to the top of Live diagnostics and hid the operating-controls
+  and timers group, retaining all PVs.
+- Hid module SOC/SOH/temperature readouts and clarified separate UPS, module
+  internal and block voltage sources; module SOC/SOH zeros remain unverified.
+- Combined UPS, alarm/warning and module parameters in the UPS settings tab;
+  identified Battery 1 parameters as read-only and labeled setpoint/readback pairs.
+- Replaced the module temperature-limit readbacks with IOC-local low/high
+  limits and a battery temperature alarm; limits are saved via autosave.
+- Added independent IOC UPS temperature limits and alarm; temperature readouts
+  show alarm severity directly without a separate alarm row.
+- Temperature records now inherit their corresponding IOC alarm severity directly;
+  separate display-only temperature records are unnecessary.
+- Changed Remote-use status to Unset/Set because enabled/disabled polarity
+  is not specified in the supplied register table.
+- Register mapping and remaining verification limitations documented in README.md.

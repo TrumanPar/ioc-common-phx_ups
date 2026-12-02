@@ -1,0 +1,47 @@
+record(ao, "$(BASE):$(NAME)") {
+    info(upsAutosaveFields, "VAL UDF")
+    field(DESC, "$(DESC)")
+    field(DTYP, "$(DTYP)")
+    field(OUT, "@asyn($(DEV):W$(WIDTH),$(ADDR))$(TYPE)")
+    field(PINI, "YES")
+    field(SCAN, "Passive")
+    field(VAL, "nan")
+    field(SDIS, "$(BASE):$(NAME):WRITE_OK PP")
+    field(DISV, "0")
+    field(DISS, "INVALID")
+    field(IVOA, "Don't drive outputs")
+    field(LINR, "$(LINR)")
+    field(ESLO, "$(SCALE)")
+    field(EGU, "$(EGU)")
+    field(PREC, "$(PREC)")
+    field(DRVL, "$(LOW)")
+    field(DRVH, "$(HIGH)")
+    field(LOPR, "$(LOW)")
+    field(HOPR, "$(HIGH)")
+    field(FLNK, "$(BASE):$(NAME)_RBV_RAW")
+}
+record(calc, "$(BASE):$(NAME):WRITE_OK") {
+    field(DESC, "Setpoint defined and within limits")
+    field(INPA, "$(BASE):$(NAME).VAL NPP")
+    field(INPB, "$(BASE):$(NAME).UDF NPP")
+    field(CALC, "!B&&(A>=$(LOW))&&(A<=$(HIGH))")
+    field(EGU, "bool")
+}
+record(ai, "$(BASE):$(NAME)_RBV_RAW") {
+    field(DESC, "$(DESC)")
+    field(DTYP, "asynFloat64")
+    field(INP, "@asyn($(DEV):$(WIDTH),$(ADDR))$(TYPE)")
+    field(EGU, "$(RAW_EGU)")
+    field(SCAN, "$(SCAN)")
+    field(FLNK, "$(BASE):$(NAME)_RBV")
+}
+record(calc, "$(BASE):$(NAME)_RBV") {
+    field(DESC, "$(DESC)")
+    field(INPA, "$(BASE):$(NAME)_RBV_RAW NPP MS")
+    field(CALC, "A*$(SCALE)")
+    field(EGU, "$(EGU)")
+    field(PREC, "$(PREC)")
+    field(LOPR, "$(LOW)")
+    field(HOPR, "$(HIGH)")
+    field(TSEL, "$(BASE):$(NAME)_RBV_RAW.TIME")
+}

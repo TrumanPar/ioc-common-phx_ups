@@ -12,12 +12,6 @@ fi
 
 source /cds/group/pcds/pyps/conda/pcds_conda
 
-#TODO:change gsd to device name
-pushd $$IOCTOP/gsdScreens
-
 $$LOOP(DEVICE)
-
-# TODO:
-# pydm -m "prefix=$$BASE,name=$$IOC_PV" gsd.ui &
-echo "No screens for the UPS IOC yet."
+pydm -m "BASE=$$BASE" "$$IOCTOP/screens/ups.ui" &
 $$ENDLOOP(DEVICE)

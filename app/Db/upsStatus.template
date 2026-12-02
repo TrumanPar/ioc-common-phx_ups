@@ -1,0 +1,14 @@
+record(mbbi, "$(BASE):$(NAME)") {
+    field(DESC, "$(DESC)")
+    field(DTYP, "Raw Soft Channel")
+    field(INP, "$(BASE):$(SOURCE):SIGNED CP MS")
+    field(NOBT, "1")
+    field(SHFT, "$(BIT)")
+    field(ZRVL, "0")
+    field(ONVL, "1")
+    field(ZRST, "$(ZERO=Inactive)")
+    field(ONST, "$(ONE=Active)")
+    field(ONSV, "$(SEVERITY=NO_ALARM)")
+    field(UNSV, "INVALID")
+    field(TSEL, "$(BASE):$(SOURCE).TIME")
+}

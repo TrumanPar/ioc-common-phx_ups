@@ -6,7 +6,7 @@ include $(TOP)/RELEASE_SITE
 # Define the version of modules needed by
 # IOC apps or other Support apps
 # ===============================================================
-ASYN_MODULE_VERSION          = R4.39-1.0.2
+ASYN_MODULE_VERSION          = R4.42-1.0.0
 AUTOSAVE_MODULE_VERSION      = R5.11-2.1.1
 IOCADMIN_MODULE_VERSION      = R3.1.16-1.4.0
 CAPUTLOG_MODULE_VERSION      = R4.0-1.0.0
