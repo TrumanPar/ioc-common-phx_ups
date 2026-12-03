@@ -6,13 +6,13 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>850</width>
+    <width>700</width>
     <height>777</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>760</width>
+    <width>700</width>
     <height>480</height>
    </size>
   </property>
@@ -115,7 +115,7 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
    <item>
     <widget class="QTabWidget" name="tabs">
      <property name="currentIndex">
-      <number>2</number>
+      <number>0</number>
      </property>
      <widget class="QWidget" name="liveTab">
       <attribute name="title">
@@ -138,8 +138,8 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
            <rect>
             <x>0</x>
             <y>0</y>
-            <width>790</width>
-            <height>2072</height>
+            <width>640</width>
+            <height>2044</height>
            </rect>
           </property>
           <layout class="QVBoxLayout" name="liveLayout">
@@ -217,7 +217,7 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
                  <string>DO1: assigned alarm output.</string>
                 </property>
                 <property name="text">
-                 <string>Alarm</string>
+                 <string>Alarm (DO1)</string>
                 </property>
                </widget>
               </item>
@@ -237,7 +237,7 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
                  <string>DO2: assigned battery-mode output.</string>
                 </property>
                 <property name="text">
-                 <string>On Battery</string>
+                 <string>On Battery (DO2)</string>
                 </property>
                </widget>
               </item>
@@ -257,7 +257,7 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
                  <string>DO3: assigned buffer-ready output.</string>
                 </property>
                 <property name="text">
-                 <string>Ready</string>
+                 <string>Ready (DO3)</string>
                 </property>
                </widget>
               </item>
@@ -277,7 +277,7 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
                  <string>DI1: assigned active-low Remote input. This is the input state, not the Remote-function enable.</string>
                 </property>
                 <property name="text">
-                 <string>Remote</string>
+                 <string>Remote (DI1)</string>
                 </property>
                </widget>
               </item>
@@ -337,7 +337,7 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
                  </brush>
                 </property>
                 <property name="penStyle" stdset="0">
-                 <enum>Qt::SolidLine</enum>
+                 <enum>Qt::DashLine</enum>
                 </property>
                 <property name="penWidth" stdset="0">
                  <double>2.000000000000000</double>
@@ -709,7 +709,7 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
               <item row="2" column="0">
                <widget class="QLabel" name="chargeSettingLabel">
                 <property name="text">
-                 <string>Charge current setting</string>
+                 <string>Charge current</string>
                 </property>
                </widget>
               </item>
@@ -845,14 +845,14 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
                 </property>
                </widget>
               </item>
-              <item row="10" column="0">
+              <item row="11" column="0">
                <widget class="QLabel" name="deviceAlarmLabel">
                 <property name="text">
-                 <string>Device failure</string>
+                 <string>UPS alarm</string>
                 </property>
                </widget>
               </item>
-              <item row="10" column="1">
+              <item row="11" column="1">
                <widget class="PyDMLabel" name="deviceAlarm">
                 <property name="alarmSensitiveContent" stdset="0">
                  <bool>true</bool>
@@ -862,14 +862,14 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
                 </property>
                </widget>
               </item>
-              <item row="11" column="0">
+              <item row="12" column="0">
                <widget class="QLabel" name="warningLabel">
                 <property name="text">
                  <string>Battery warning</string>
                 </property>
                </widget>
               </item>
-              <item row="11" column="1">
+              <item row="12" column="1">
                <widget class="PyDMLabel" name="warning">
                 <property name="alarmSensitiveContent" stdset="0">
                  <bool>true</bool>
@@ -879,14 +879,14 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
                 </property>
                </widget>
               </item>
-              <item row="15" column="0">
+              <item row="10" column="0">
                <widget class="QLabel" name="fuseLabel">
                 <property name="text">
                  <string>Battery fuse</string>
                 </property>
                </widget>
               </item>
-              <item row="15" column="1">
+              <item row="10" column="1">
                <widget class="PyDMLabel" name="fuse">
                 <property name="alarmSensitiveContent" stdset="0">
                  <bool>true</bool>
@@ -1017,7 +1017,7 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
               <string>Battery 1 parameters are documented as read-only. Controller setpoints on the UPS settings tab are separate registers, not writable counterparts of these module values.</string>
              </property>
              <property name="title">
-              <string>Battery module parameters (read-only)</string>
+              <string>Battery parameters</string>
              </property>
              <layout class="QFormLayout" name="batteryLimitsForm">
               <property name="fieldGrowthPolicy">
@@ -1232,8 +1232,8 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
            <rect>
             <x>0</x>
             <y>0</y>
-            <width>790</width>
-            <height>1192</height>
+            <width>640</width>
+            <height>1155</height>
            </rect>
           </property>
           <layout class="QVBoxLayout" name="settingsLayout">
@@ -1255,6 +1255,18 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
               </item>
               <item row="0" column="1">
                <widget class="PyDMLineEdit" name="localTempLow">
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>100</width>
+                  <height>0</height>
+                 </size>
+                </property>
                 <property name="toolTip">
                  <string>Press Enter to set the IOC-only low limit in degC.</string>
                 </property>
@@ -1281,6 +1293,18 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
               </item>
               <item row="1" column="1">
                <widget class="PyDMLineEdit" name="localTempHigh">
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>100</width>
+                  <height>0</height>
+                 </size>
+                </property>
                 <property name="toolTip">
                  <string>Press Enter to set the IOC-only high limit in degC.</string>
                 </property>
@@ -1307,6 +1331,18 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
               </item>
               <item row="2" column="1">
                <widget class="PyDMLineEdit" name="localUpsTempLow">
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>100</width>
+                  <height>0</height>
+                 </size>
+                </property>
                 <property name="toolTip">
                  <string>Press Enter to set the IOC-only UPS low limit in degC.</string>
                 </property>
@@ -1333,6 +1369,18 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
               </item>
               <item row="3" column="1">
                <widget class="PyDMLineEdit" name="localUpsTempHigh">
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>100</width>
+                  <height>0</height>
+                 </size>
+                </property>
                 <property name="toolTip">
                  <string>Press Enter to set the IOC-only UPS high limit in degC.</string>
                 </property>
@@ -1356,7 +1404,7 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
            <item>
             <widget class="QGroupBox" name="settingsGroup">
              <property name="title">
-              <string>UPS settings (setpoint | readback)</string>
+              <string>UPS settings</string>
              </property>
              <layout class="QFormLayout" name="settingsForm">
               <property name="fieldGrowthPolicy">
@@ -2034,7 +2082,7 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
            <item>
             <widget class="QGroupBox" name="thresholdsGroup">
              <property name="title">
-              <string>Alarm and warning settings (setpoint | readback)</string>
+              <string>Alarm and warning settings</string>
              </property>
              <layout class="QFormLayout" name="thresholdsForm">
               <property name="fieldGrowthPolicy">
@@ -2651,61 +2699,6 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
                 </item>
                </layout>
               </item>
-              <item row="11" column="0">
-               <widget class="QLabel" name="thresholds11Label">
-                <property name="text">
-                 <string>Battery delta temperature warning</string>
-                </property>
-               </widget>
-              </item>
-              <item row="11" column="1">
-               <layout class="QHBoxLayout" name="thresholds11Layout" stretch="1,1">
-                <property name="leftMargin">
-                 <number>0</number>
-                </property>
-                <property name="topMargin">
-                 <number>0</number>
-                </property>
-                <property name="rightMargin">
-                 <number>0</number>
-                </property>
-                <property name="bottomMargin">
-                 <number>0</number>
-                </property>
-                <item>
-                 <widget class="PyDMLineEdit" name="thresholds11Set">
-                  <property name="toolTip">
-                   <string>Press Enter to write. Range: 5 to 40 K.</string>
-                  </property>
-                  <property name="styleSheet">
-                   <string notr="true">background-color: rgb(238, 238, 238)</string>
-                  </property>
-                  <property name="showUnits" stdset="0">
-                   <bool>true</bool>
-                  </property>
-                  <property name="alarmSensitiveContent" stdset="0">
-                   <bool>true</bool>
-                  </property>
-                  <property name="channel" stdset="0">
-                   <string>ca://${BASE}:CONFIG:WARNING:DELTA_TEMP</string>
-                  </property>
-                 </widget>
-                </item>
-                <item>
-                 <widget class="PyDMLabel" name="thresholds11Readback">
-                  <property name="showUnits" stdset="0">
-                   <bool>true</bool>
-                  </property>
-                  <property name="alarmSensitiveContent" stdset="0">
-                   <bool>true</bool>
-                  </property>
-                  <property name="channel" stdset="0">
-                   <string>ca://${BASE}:CONFIG:WARNING:DELTA_TEMP_RBV</string>
-                  </property>
-                 </widget>
-                </item>
-               </layout>
-              </item>
              </layout>
             </widget>
            </item>
@@ -2749,7 +2742,7 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
            <rect>
             <x>0</x>
             <y>0</y>
-            <width>790</width>
+            <width>640</width>
             <height>1977</height>
            </rect>
           </property>
@@ -2757,7 +2750,7 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
            <item>
             <widget class="QGroupBox" name="alarmStatusGroup">
              <property name="title">
-              <string>Active alarms (read-only)</string>
+              <string>Alarms</string>
              </property>
              <layout class="QFormLayout" name="alarmStatusForm">
               <property name="fieldGrowthPolicy">
@@ -3251,7 +3244,7 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
            <item>
             <widget class="QGroupBox" name="warningStatusGroup">
              <property name="title">
-              <string>Active warnings (read-only)</string>
+              <string>Warnings</string>
              </property>
              <layout class="QFormLayout" name="warningStatusForm">
               <property name="fieldGrowthPolicy">
