@@ -139,7 +139,7 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
             <x>0</x>
             <y>0</y>
             <width>640</width>
-            <height>2044</height>
+            <height>2046</height>
            </rect>
           </property>
           <layout class="QVBoxLayout" name="liveLayout">
@@ -169,31 +169,6 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
                </widget>
               </item>
               <item row="1" column="1">
-               <widget class="PyDMLabel" name="deviceName">
-                <property name="font">
-                 <font>
-                  <family>Sans Serif</family>
-                  <pointsize>11</pointsize>
-                  <weight>75</weight>
-                  <bold>true</bold>
-                 </font>
-                </property>
-                <property name="alarmSensitiveContent" stdset="0">
-                 <bool>true</bool>
-                </property>
-                <property name="channel" stdset="0">
-                 <string>ca://${BASE}:DEVICE_NAME_RBV</string>
-                </property>
-               </widget>
-              </item>
-              <item row="2" column="0">
-               <widget class="QLabel" name="deviceNameLabel">
-                <property name="text">
-                 <string>Device name</string>
-                </property>
-               </widget>
-              </item>
-              <item row="2" column="1">
                <widget class="PyDMLabel" name="systemName">
                 <property name="font">
                  <font>
@@ -208,6 +183,31 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
                 </property>
                 <property name="channel" stdset="0">
                  <string>ca://${BASE}:SYSTEM_NAME_RBV</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="deviceNameLabel">
+                <property name="text">
+                 <string>Device name</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="PyDMLabel" name="deviceName">
+                <property name="font">
+                 <font>
+                  <family>Sans Serif</family>
+                  <pointsize>11</pointsize>
+                  <weight>75</weight>
+                  <bold>true</bold>
+                 </font>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:DEVICE_NAME_RBV</string>
                 </property>
                </widget>
               </item>
@@ -337,7 +337,7 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
                  </brush>
                 </property>
                 <property name="penStyle" stdset="0">
-                 <enum>Qt::DashLine</enum>
+                 <enum>Qt::SolidLine</enum>
                 </property>
                 <property name="penWidth" stdset="0">
                  <double>2.000000000000000</double>
@@ -352,112 +352,132 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
                </widget>
               </item>
               <item row="10" column="1">
-               <layout class="QVBoxLayout" name="batteryIconLayout">
+               <layout class="QHBoxLayout" name="batteryRowLayout">
                 <property name="spacing">
                  <number>0</number>
                 </property>
-                <property name="leftMargin">
-                 <number>0</number>
-                </property>
-                <property name="topMargin">
-                 <number>0</number>
-                </property>
-                <property name="rightMargin">
-                 <number>0</number>
-                </property>
-                <property name="bottomMargin">
-                 <number>0</number>
-                </property>
-                <item alignment="Qt::AlignHCenter">
-                 <widget class="QFrame" name="batteryTerminal">
-                  <property name="minimumSize">
-                   <size>
-                    <width>18</width>
-                    <height>5</height>
-                   </size>
+                <item>
+                 <layout class="QVBoxLayout" name="batteryIconLayout">
+                  <property name="spacing">
+                   <number>0</number>
                   </property>
-                  <property name="maximumSize">
-                   <size>
-                    <width>18</width>
-                    <height>5</height>
-                   </size>
+                  <property name="leftMargin">
+                   <number>0</number>
                   </property>
-                  <property name="styleSheet">
-                   <string notr="true">QFrame { background-color: #232323; }</string>
+                  <property name="topMargin">
+                   <number>0</number>
                   </property>
-                 </widget>
+                  <property name="rightMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>0</number>
+                  </property>
+                  <item alignment="Qt::AlignHCenter">
+                   <widget class="QFrame" name="batteryTerminal">
+                    <property name="minimumSize">
+                     <size>
+                      <width>18</width>
+                      <height>5</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>18</width>
+                      <height>5</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">QFrame { background-color: #232323; }</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item alignment="Qt::AlignHCenter">
+                   <widget class="QFrame" name="batteryOutline">
+                    <property name="minimumSize">
+                     <size>
+                      <width>58</width>
+                      <height>127</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>58</width>
+                      <height>127</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">QFrame#batteryOutline { border: 2px solid #232323; border-radius: 2px; }</string>
+                    </property>
+                    <layout class="QVBoxLayout" name="batteryOutlineLayout">
+                     <property name="leftMargin">
+                      <number>4</number>
+                     </property>
+                     <property name="topMargin">
+                      <number>4</number>
+                     </property>
+                     <property name="rightMargin">
+                      <number>4</number>
+                     </property>
+                     <property name="bottomMargin">
+                      <number>4</number>
+                     </property>
+                     <item>
+                      <widget class="PyDMByteIndicator" name="batteryBargraph">
+                       <property name="channel" stdset="0">
+                        <string>ca://${BASE}:STATUS:INTERFACE</string>
+                       </property>
+                       <property name="onColor" stdset="0">
+                        <color>
+                         <red>0</red>
+                         <green>160</green>
+                         <blue>0</blue>
+                        </color>
+                       </property>
+                       <property name="offColor" stdset="0">
+                        <color>
+                         <red>100</red>
+                         <green>100</green>
+                         <blue>100</blue>
+                        </color>
+                       </property>
+                       <property name="orientation" stdset="0">
+                        <enum>Qt::Vertical</enum>
+                       </property>
+                       <property name="showLabels" stdset="0">
+                        <bool>false</bool>
+                       </property>
+                       <property name="bigEndian" stdset="0">
+                        <bool>true</bool>
+                       </property>
+                       <property name="circles" stdset="0">
+                        <bool>false</bool>
+                       </property>
+                       <property name="numBits" stdset="0">
+                        <number>5</number>
+                       </property>
+                       <property name="shift" stdset="0">
+                        <number>16</number>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                 </layout>
                 </item>
-                <item alignment="Qt::AlignHCenter">
-                 <widget class="QFrame" name="batteryOutline">
-                  <property name="minimumSize">
+                <item>
+                 <spacer name="batteryRightSpacer">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
                    <size>
-                    <width>58</width>
-                    <height>127</height>
+                    <width>40</width>
+                    <height>20</height>
                    </size>
                   </property>
-                  <property name="maximumSize">
-                   <size>
-                    <width>58</width>
-                    <height>127</height>
-                   </size>
-                  </property>
-                  <property name="styleSheet">
-                   <string notr="true">QFrame#batteryOutline { border: 2px solid #232323; border-radius: 2px; }</string>
-                  </property>
-                  <layout class="QVBoxLayout" name="batteryOutlineLayout">
-                   <property name="leftMargin">
-                    <number>4</number>
-                   </property>
-                   <property name="topMargin">
-                    <number>4</number>
-                   </property>
-                   <property name="rightMargin">
-                    <number>4</number>
-                   </property>
-                   <property name="bottomMargin">
-                    <number>4</number>
-                   </property>
-                   <item>
-                    <widget class="PyDMByteIndicator" name="batteryBargraph">
-                     <property name="channel" stdset="0">
-                      <string>ca://${BASE}:STATUS:INTERFACE</string>
-                     </property>
-                     <property name="onColor" stdset="0">
-                      <color>
-                       <red>0</red>
-                       <green>160</green>
-                       <blue>0</blue>
-                      </color>
-                     </property>
-                     <property name="offColor" stdset="0">
-                      <color>
-                       <red>100</red>
-                       <green>100</green>
-                       <blue>100</blue>
-                      </color>
-                     </property>
-                     <property name="orientation" stdset="0">
-                      <enum>Qt::Vertical</enum>
-                     </property>
-                     <property name="showLabels" stdset="0">
-                      <bool>false</bool>
-                     </property>
-                     <property name="bigEndian" stdset="0">
-                      <bool>true</bool>
-                     </property>
-                     <property name="circles" stdset="0">
-                      <bool>false</bool>
-                     </property>
-                     <property name="numBits" stdset="0">
-                      <number>5</number>
-                     </property>
-                     <property name="shift" stdset="0">
-                      <number>16</number>
-                     </property>
-                    </widget>
-                   </item>
-                  </layout>
-                 </widget>
+                 </spacer>
                 </item>
                </layout>
               </item>
@@ -989,7 +1009,10 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
                </widget>
               </item>
               <item row="9" column="1">
-               <widget class="PyDMLabel" name="lifetime">
+               <widget class="PyDMLabel" name="actualBatTime">
+                <property name="toolTip">
+                 <string>UPS actual battery mode time; reset behavior is not yet verified.</string>
+                </property>
                 <property name="showUnits" stdset="0">
                  <bool>true</bool>
                 </property>
@@ -997,14 +1020,54 @@ PyDMLineEdit { color: rgb(35, 35, 35); background-color: rgb(238, 238, 238); }</
                  <bool>true</bool>
                 </property>
                 <property name="channel" stdset="0">
-                 <string>ca://${BASE}:BAT:NOMINAL_LIFETIME</string>
+                 <string>ca://${BASE}:COUNT:BAT_TIME_ACTUAL</string>
                 </property>
                </widget>
               </item>
               <item row="9" column="0">
-               <widget class="QLabel" name="lifetimeLabel">
+               <widget class="QLabel" name="actualBatTimeLabel">
                 <property name="text">
-                 <string>Nominal lifetime</string>
+                 <string>Actual battery mode time</string>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="1">
+               <widget class="PyDMLabel" name="socRemainingTime">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:SOC:REMAINING_TIME</string>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="0">
+               <widget class="QLabel" name="socRemainingTimeLabel">
+                <property name="text">
+                 <string>SOC remaining time</string>
+                </property>
+               </widget>
+              </item>
+              <item row="11" column="1">
+               <widget class="PyDMLabel" name="sohRemainingLifetime">
+                <property name="showUnits" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="alarmSensitiveContent" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <property name="channel" stdset="0">
+                 <string>ca://${BASE}:BAT:SOH:REMAINING_LIFETIME</string>
+                </property>
+               </widget>
+              </item>
+              <item row="11" column="0">
+               <widget class="QLabel" name="sohRemainingLifetimeLabel">
+                <property name="text">
+                 <string>SOH remaining lifetime</string>
                 </property>
                </widget>
               </item>

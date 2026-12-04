@@ -1,47 +1,40 @@
-# Addresses are PN word addresses in decimal. Absorption voltage uses 0x104E.
-# The 10 A model uses 0.2-3 A charging.
 file upsSetting.template {
-    pattern { NAME, DESC, ADDR, WIDTH, TYPE, SCALE, EGU, RAW_EGU, PREC, LOW, HIGH, DTYP, LINR }
-    { "CONFIG:PARAMETERS", "Parameter bitmask", 4160, 2, "$(U32)", 1, "bitmask", "bitmask", 0, 0, 4294967295, "asynFloat64", "NO CONVERSION" }
-    { "CONFIG:DO1:CODE", "DO 1 signaling code", 4162, 2, "$(U32)", 1, "bitmask", "bitmask", 0, 0, 4294967295, "asynFloat64", "NO CONVERSION" }
-    { "CONFIG:DO2:CODE", "DO 2 signaling code", 4164, 2, "$(U32)", 1, "bitmask", "bitmask", 0, 0, 4294967295, "asynFloat64", "NO CONVERSION" }
-    { "CONFIG:DO3:CODE", "DO 3 signaling code", 4166, 2, "$(U32)", 1, "bitmask", "bitmask", 0, 0, 4294967295, "asynFloat64", "NO CONVERSION" }
-    { "CONFIG:DI1:CODE", "DI 1 function code", 4170, 1, "UINT16", 1, "code", "code", 0, 0, 65535, "asynInt32", "SLOPE" }
-    { "CONFIG:DI2:CODE", "DI 2 function code", 4171, 1, "UINT16", 1, "code", "code", 0, 0, 65535, "asynInt32", "SLOPE" }
-    { "CHARGE_CURRENT:SET", "UPS charge current", 4173, 1, "UINT16", 0.001, "A", "mA", 3, 0.2, 3, "asynInt32", "SLOPE" }
-    { "CONFIG:ABSORPTION_VOLTAGE", "UPS absorption voltage", 4174, 1, "UINT16", 0.001, "V", "mV", 3, 2.5, 32, "asynInt32", "SLOPE" }
-    { "CONFIG:CHARGE_END_VOLTAGE", "UPS charge end voltage", 4175, 1, "UINT16", 0.001, "V", "mV", 3, 2.5, 32, "asynInt32", "SLOPE" }
-    { "CONFIG:DISCHARGE_END_VOLTAGE", "UPS discharge end voltage", 4177, 1, "UINT16", 0.001, "V", "mV", 3, 1.8, 24, "asynInt32", "SLOPE" }
-    { "CONFIG:INPUT_VOLTAGE_MIN", "Input switching threshold min", 4182, 1, "UINT16", 0.001, "V", "mV", 3, 1.8, 30, "asynInt32", "SLOPE" }
-    { "CONFIG:INPUT_VOLTAGE_MAX", "Input switching threshold max", 4183, 1, "UINT16", 0.001, "V", "mV", 3, 2, 32, "asynInt32", "SLOPE" }
-    { "CONFIG:MAINS_RETURN_TIME", "Return to mains time", 4184, 1, "UINT16", 1, "s", "s", 0, 0, 60, "asynInt32", "SLOPE" }
-    { "CONFIG:BUFFER_TIME", "Custom buffer time", 4185, 1, "UINT16", 1, "s", "s", 0, 3, 65535, "asynInt32", "SLOPE" }
-    { "CONFIG:SHUTDOWN_DELAY1", "Battery mode shutdown delay 1", 4186, 1, "UINT16", 1, "s", "s", 0, 5, 65535, "asynInt32", "SLOPE" }
-    { "CONFIG:SHUTDOWN_DELAY2", "Battery mode shutdown delay 2", 4187, 1, "UINT16", 1, "s", "s", 0, 5, 65535, "asynInt32", "SLOPE" }
-    { "CONFIG:SHUTDOWN_DELAY3", "Battery mode shutdown delay 3", 4188, 1, "UINT16", 1, "s", "s", 0, 5, 65535, "asynInt32", "SLOPE" }
-    { "CONFIG:SHUTDOWN_TIME", "PC mode shutdown time", 4189, 1, "UINT16", 1, "s", "s", 0, 1, 3600, "asynInt32", "SLOPE" }
-    { "CONFIG:RESET_TIME", "PC mode reset time", 4190, 1, "UINT16", 1, "s", "s", 0, 0, 60, "asynInt32", "SLOPE" }
-    { "CONFIG:SIGNALING_TIME", "Signaling time after switch off", 4191, 1, "UINT16", 1, "s", "s", 0, 0, 36000, "asynInt32", "SLOPE" }
-    { "CONFIG:BUFFER_READY", "Buffer ready threshold", 4193, 1, "UINT16", 1, "%", "%", 0, 0, 100, "asynInt32", "SLOPE" }
-    { "CONFIG:USABLE_CAPACITY", "Usable battery capacity", 4194, 1, "UINT16", 1, "%", "%", 0, 20, 50, "asynInt32", "SLOPE" }
-    { "CONFIG:PERIPHERAL_CODE", "User installed peripheral code", 4195, 1, "UINT16", 1, "code", "code", 0, 1, 65535, "asynInt32", "SLOPE" }
-    { "CONFIG:REPLACE_TIME", "Battery replacement alarm time", 4200, 1, "UINT16", 1, "days", "days", 0, 90, 9125, "asynInt32", "SLOPE" }
-    { "CONFIG:ALARM:SOC_VOLTAGE", "SOC alarm voltage", 4201, 1, "UINT16", 0.001, "V", "mV", 3, 18, 30, "asynInt32", "SLOPE" }
-    { "CONFIG:ALARM:SOC", "SOC alarm percentage", 4202, 1, "UINT16", 1, "%", "%", 0, 1, 100, "asynInt32", "SLOPE" }
-    { "CONFIG:ALARM:SOC_TIME", "SOC alarm time", 4203, 1, "UINT16", 1, "min", "min", 0, 1, 60, "asynInt32", "SLOPE" }
-    { "CONFIG:ALARM:SOH", "SOH alarm percentage", 4204, 1, "UINT16", 1, "%", "%", 0, 1, 100, "asynInt32", "SLOPE" }
-    { "CONFIG:ALARM:SOH_TIME", "SOH alarm time", 4205, 1, "UINT16", 1, "days", "days", 0, 30, 365, "asynInt32", "SLOPE" }
-    { "CONFIG:WARNING:SOC_VOLTAGE", "SOC warning voltage", 4206, 1, "UINT16", 0.001, "V", "mV", 3, 18, 30, "asynInt32", "SLOPE" }
-    { "CONFIG:WARNING:SOC", "SOC warning percentage", 4207, 1, "UINT16", 1, "%", "%", 0, 1, 100, "asynInt32", "SLOPE" }
-    { "CONFIG:WARNING:SOC_TIME", "SOC warning time", 4208, 1, "UINT16", 1, "min", "min", 0, 1, 60, "asynInt32", "SLOPE" }
-    { "CONFIG:WARNING:SOH", "SOH warning percentage", 4209, 1, "UINT16", 1, "%", "%", 0, 1, 100, "asynInt32", "SLOPE" }
-    { "CONFIG:WARNING:SOH_TIME", "SOH warning time", 4210, 1, "UINT16", 1, "days", "days", 0, 30, 365, "asynInt32", "SLOPE" }
-    { "CONFIG:WARNING:DELTA_TEMP", "Battery delta temperature warning", 4211, 1, "UINT16", 1, "K", "K", 0, 5, 40, "asynInt32", "SLOPE" }
-    { "CONFIG:MODE", "Mode selector switch code", 4212, 1, "UINT16", 1, "code", "code", 0, 0, 9, "asynInt32", "SLOPE" }
-    { "CONFIG:ENABLE", "Function enable disable bitmask", 4214, 2, "$(U32)", 1, "bitmask", "bitmask", 0, 0, 4294967295, "asynFloat64", "NO CONVERSION" }
-}
-file upsName.template {
-    pattern { NAME, DESC, ADDR }
-    { "DEVICE_NAME", "User device name", 4096 }
-    { "SYSTEM_NAME", "User system name", 4128 }
+    pattern { NAME, DESC, ADDR, WIDTH, TYPE, SCALE, EGU, PREC, LOW, HIGH, DTYP, LINR }
+    { "CONFIG:PARAMETERS", "Parameter bitmask", 4160, 2, "UINT32_LE", 1, "bitmask", 0, 0, 4294967295, "asynFloat64", "NO CONVERSION" }
+    { "CONFIG:DO1:CODE", "DO 1 signaling code", 4162, 2, "UINT32_LE", 1, "bitmask", 0, 0, 4294967295, "asynFloat64", "NO CONVERSION" }
+    { "CONFIG:DO2:CODE", "DO 2 signaling code", 4164, 2, "UINT32_LE", 1, "bitmask", 0, 0, 4294967295, "asynFloat64", "NO CONVERSION" }
+    { "CONFIG:DO3:CODE", "DO 3 signaling code", 4166, 2, "UINT32_LE", 1, "bitmask", 0, 0, 4294967295, "asynFloat64", "NO CONVERSION" }
+    { "CONFIG:DI1:CODE", "DI 1 function code", 4170, 1, "UINT16", 1, "code", 0, 0, 65535, "asynInt32", "SLOPE" }
+    { "CONFIG:DI2:CODE", "DI 2 function code", 4171, 1, "UINT16", 1, "code", 0, 0, 65535, "asynInt32", "SLOPE" }
+    { "CHARGE_CURRENT:SET", "UPS charge current", 4173, 1, "UINT16", 0.001, "A", 3, 0.2, 3, "asynInt32", "SLOPE" }
+    { "CONFIG:ABSORPTION_VOLTAGE", "UPS absorption voltage", 4174, 1, "UINT16", 0.001, "V", 3, 2.5, 32, "asynInt32", "SLOPE" }
+    { "CONFIG:CHARGE_END_VOLTAGE", "UPS charge end voltage", 4175, 1, "UINT16", 0.001, "V", 3, 2.5, 32, "asynInt32", "SLOPE" }
+    { "CONFIG:DISCHARGE_END_VOLTAGE", "UPS discharge end voltage", 4177, 1, "UINT16", 0.001, "V", 3, 1.8, 24, "asynInt32", "SLOPE" }
+    { "CONFIG:INPUT_VOLTAGE_MIN", "Input switching threshold min", 4182, 1, "UINT16", 0.001, "V", 3, 1.8, 30, "asynInt32", "SLOPE" }
+    { "CONFIG:INPUT_VOLTAGE_MAX", "Input switching threshold max", 4183, 1, "UINT16", 0.001, "V", 3, 2, 32, "asynInt32", "SLOPE" }
+    { "CONFIG:MAINS_RETURN_TIME", "Return to mains time", 4184, 1, "UINT16", 1, "s", 0, 0, 60, "asynInt32", "SLOPE" }
+    { "CONFIG:BUFFER_TIME", "Custom buffer time", 4185, 1, "UINT16", 1, "s", 0, 3, 65535, "asynInt32", "SLOPE" }
+    { "CONFIG:SHUTDOWN_DELAY1", "Battery mode shutdown delay 1", 4186, 1, "UINT16", 1, "s", 0, 5, 65535, "asynInt32", "SLOPE" }
+    { "CONFIG:SHUTDOWN_DELAY2", "Battery mode shutdown delay 2", 4187, 1, "UINT16", 1, "s", 0, 5, 65535, "asynInt32", "SLOPE" }
+    { "CONFIG:SHUTDOWN_DELAY3", "Battery mode shutdown delay 3", 4188, 1, "UINT16", 1, "s", 0, 5, 65535, "asynInt32", "SLOPE" }
+    { "CONFIG:SHUTDOWN_TIME", "PC mode shutdown time", 4189, 1, "UINT16", 1, "s", 0, 1, 3600, "asynInt32", "SLOPE" }
+    { "CONFIG:RESET_TIME", "PC mode reset time", 4190, 1, "UINT16", 1, "s", 0, 0, 60, "asynInt32", "SLOPE" }
+    { "CONFIG:SIGNALING_TIME", "Signaling time after switch off", 4191, 1, "UINT16", 1, "s", 0, 0, 36000, "asynInt32", "SLOPE" }
+    { "CONFIG:BUFFER_READY", "Buffer ready threshold", 4193, 1, "UINT16", 1, "%", 0, 0, 100, "asynInt32", "SLOPE" }
+    { "CONFIG:USABLE_CAPACITY", "Usable battery capacity", 4194, 1, "UINT16", 1, "%", 0, 20, 50, "asynInt32", "SLOPE" }
+    { "CONFIG:PERIPHERAL_CODE", "User installed peripheral code", 4195, 1, "UINT16", 1, "code", 0, 1, 65535, "asynInt32", "SLOPE" }
+    { "CONFIG:REPLACE_TIME", "Battery replacement alarm time", 4200, 1, "UINT16", 1, "days", 0, 90, 9125, "asynInt32", "SLOPE" }
+    { "CONFIG:ALARM:SOC_VOLTAGE", "SOC alarm voltage", 4201, 1, "UINT16", 0.001, "V", 3, 18, 30, "asynInt32", "SLOPE" }
+    { "CONFIG:ALARM:SOC", "SOC alarm percentage", 4202, 1, "UINT16", 1, "%", 0, 1, 100, "asynInt32", "SLOPE" }
+    { "CONFIG:ALARM:SOC_TIME", "SOC alarm time", 4203, 1, "UINT16", 1, "min", 0, 1, 60, "asynInt32", "SLOPE" }
+    { "CONFIG:ALARM:SOH", "SOH alarm percentage", 4204, 1, "UINT16", 1, "%", 0, 1, 100, "asynInt32", "SLOPE" }
+    { "CONFIG:ALARM:SOH_TIME", "SOH alarm time", 4205, 1, "UINT16", 1, "days", 0, 30, 365, "asynInt32", "SLOPE" }
+    { "CONFIG:WARNING:SOC_VOLTAGE", "SOC warning voltage", 4206, 1, "UINT16", 0.001, "V", 3, 18, 30, "asynInt32", "SLOPE" }
+    { "CONFIG:WARNING:SOC", "SOC warning percentage", 4207, 1, "UINT16", 1, "%", 0, 1, 100, "asynInt32", "SLOPE" }
+    { "CONFIG:WARNING:SOC_TIME", "SOC warning time", 4208, 1, "UINT16", 1, "min", 0, 1, 60, "asynInt32", "SLOPE" }
+    { "CONFIG:WARNING:SOH", "SOH warning percentage", 4209, 1, "UINT16", 1, "%", 0, 1, 100, "asynInt32", "SLOPE" }
+    { "CONFIG:WARNING:SOH_TIME", "SOH warning time", 4210, 1, "UINT16", 1, "days", 0, 30, 365, "asynInt32", "SLOPE" }
+    { "CONFIG:WARNING:DELTA_TEMP", "Battery delta temperature warning", 4211, 1, "UINT16", 1, "K", 0, 5, 40, "asynInt32", "SLOPE" }
+    { "CONFIG:MODE", "Mode selector switch code", 4212, 1, "UINT16", 1, "code", 0, 0, 9, "asynInt32", "SLOPE" }
+    { "CONFIG:ENABLE", "Function enable disable bitmask", 4214, 2, "UINT32_LE", 1, "bitmask", 0, 0, 4294967295, "asynFloat64", "NO CONVERSION" }
 }

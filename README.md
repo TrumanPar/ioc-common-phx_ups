@@ -25,9 +25,14 @@ process. Saved setpoints therefore overwrite changes made outside the IOC.
 
 On first startup without a save file, successfully read device values are
 processed and saved. A missing saved entry falls back to device initialization;
-restoration is not transactional. Undefined or out-of-range outputs are
-disabled rather than written. Check setpoints, `_RBV` values, and autosave
-status before relying on a first save or restored configuration.
+restoration is not transactional. Undefined outputs are not written; EPICS
+clamps out-of-range setpoints to their drive limits before writing. Check
+setpoints, `_RBV` values, and autosave status before relying on a first save
+or restored configuration.
+
+Device and system names are read-only. An older `upsSettings.sav` may still
+contain the removed name setpoints, causing missing-PV messages on restore;
+verify autosave status and the remaining settings after the first restart.
 
 ### IOC temperature alarms
 
@@ -39,16 +44,24 @@ logic. Their limits are autosaved and do not write to the UPS.
 | Battery | `BAT:TEMP:LOW` | `BAT:TEMP:HIGH` | `BAT:TEMP:ALARM` |
 | UPS | `TEMP:LOW` | `TEMP:HIGH` | `TEMP:ALARM` |
 
-Set both limits in °C, with low strictly below high. The alarm is MAJOR when
-temperature is outside the limits; equality is OK. Missing, non-finite, or
-inverted limits produce INVALID. The temperature PV inherits alarm severity,
-so its screen reading changes color. Limits start undefined without saved values.
+Each limit is clamped to 10–50 °C when processed, including at startup after
+autosave restore. Limits start undefined without saved values. Set low strictly
+below high. The alarm is MAJOR when temperature is outside the limits; equality
+is OK. Missing, non-finite, equal, or inverted limits produce INVALID, but are
+not rejected. The temperature PV inherits alarm severity, so its screen reading
+changes color.
 
 ### Readbacks and status
 
-Converted measurement PVs use engineering units; their `_RAW` companions
-retain device units. Battery module parameters are read-only and are not
-controller setpoint readbacks.
+Measurements and setting readbacks use engineering units. For 16-bit numeric
+readbacks, the record's `.RVAL` field contains the raw register value. The
+separate `_RBV_RAW` and most measurement `_RAW` PVs have been removed.
+Battery module parameters are read-only and are not controller setpoint
+readbacks.
+32-bit values use low-word-first (`UINT32_LE`); 32-bit writes have not been
+independently verified.
+The UPS's actual battery-mode time counter is available under Counters; its
+reset behavior has not been verified.
 
 The digital I/O labels reflect configured assignments: DO1 Alarm, DO2 On
 Battery, DO3 Ready, and DI1 Remote. They are not automatically decoded from

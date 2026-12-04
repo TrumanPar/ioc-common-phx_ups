@@ -1,4 +1,3 @@
-# Manual sections 16.14-16.18. Decode existing reads; no extra Modbus requests.
 file upsStatus.template {
     pattern { NAME, DESC, SOURCE, BIT, ZERO, ONE, SEVERITY }
     { "STATUS:STARTUP", "Starting up", "STATUS:FUNCTIONS", 0, "False", "True", "NO_ALARM" }

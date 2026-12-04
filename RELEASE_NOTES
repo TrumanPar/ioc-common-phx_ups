@@ -1,7 +1,10 @@
 Unreleased
 ----------
 - Modbus TCP diagnostics and writable UPS settings with _RBV counterparts.
-- Engineering-unit PVs with native-unit _RAW companions.
+- Engineering-unit PVs for measurements and readbacks.
+- Added SOC remaining time and SOH remaining lifetime readbacks.
+- Removed the nominal battery lifetime readback in favor of remaining lifetime.
+- Added the UPS actual battery mode time counter for verification.
 - PyDM diagnostics screen and archive lists for all UPS PVs.
 - Removed all-ones logged measurements and user counters.
 - Excluded the conductance-test interval from configuration controls.
@@ -9,9 +12,17 @@ Unreleased
 - Merged counters into live diagnostics and renamed UPS details.
 - Removed low-current end voltage and four controller battery settings.
 - Made raw parameter/output/function masks read-only on the screen.
-- Autosave-backed startup writes for all 39 setpoints, including both names.
-- Pass-1 restore before PINI processing; undefined/out-of-range outputs blocked.
+- Autosave-backed startup writes for numeric UPS setpoints.
+- Pass-1 restore before PINI processing; undefined outputs are not written.
 - Removed the custom C startup alarm hook.
+- Removed per-setting write guards and raw readback records; EPICS clamps
+  out-of-range setpoints to drive limits. Scaled 16-bit raw values remain
+  accessible through the record's RVAL field.
+- Removed name setters; device and system names remain read-only.
+- Simplified scaled measurements and removed the redundant battery alarm state PV.
+- Use asynInt32 for the remaining 16-bit numeric measurements.
+- Use fixed UINT32_LE format for 32-bit reads and settings.
+- Clamp each IOC battery and UPS temperature alarm limit to 10-50 degrees C.
 - Simplified live-screen controls and I/O labels; hidden diagnostics remain
   available as PVs and in the archive list.
 - Alarm/warning states use OK, ERROR and WARNING; clarified startup, control

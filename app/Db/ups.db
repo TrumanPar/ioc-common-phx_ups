@@ -1,10 +1,20 @@
-# Modbus TCP diagnostics. Addresses use the manual's PN column, in decimal,
-# supported by identification/status probes. _RAW records retain native units;
-# forward-linked calculations provide engineering units and inherit read alarms.
+# Modbus TCP diagnostics. Addresses use the manual's PN column, in decimal
 
+record(stringin, "$(BASE):DEVICE_NAME_RBV") {
+    field(DESC, "User device name")
+    field(DTYP, "asynOctetRead")
+    field(INP, "@asyn($(DEV):16,4096)STRING_HIGH_LOW=33")
+    field(SCAN, "$(SCAN=10 second)")
+}
+record(stringin, "$(BASE):SYSTEM_NAME_RBV") {
+    field(DESC, "User system name")
+    field(DTYP, "asynOctetRead")
+    field(INP, "@asyn($(DEV):16,4128)STRING_HIGH_LOW=33")
+    field(SCAN, "$(SCAN=10 second)")
+}
 record(ai, "$(BASE):FW") {
     field(EGU, "code")
-    field(DTYP, "asynFloat64")
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,4)UINT16")
     field(SCAN, "$(SCAN=10 second)")
 }
@@ -16,106 +26,75 @@ record(waveform, "$(BASE):SERIAL:WORDS") {
     field(NELM, "4")
     field(SCAN, "$(SCAN=10 second)")
 }
-# The EDS identifies 0x30 as status functions; the manual's table labels it
-# battery firmware, but its detailed bit table agrees with the EDS.
+
 record(ai, "$(BASE):STATUS:FUNCTIONS") {
     field(EGU, "bitmask")
     field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):2,8192)$(U32=UINT32_LE)")
+    field(INP, "@asyn($(DEV):2,8192)UINT32_LE")
     field(SCAN, "$(SCAN=10 second)")
 }
 record(ai, "$(BASE):STATUS:INTERFACE") {
     field(EGU, "bitmask")
     field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):2,8194)$(U32=UINT32_LE)")
+    field(INP, "@asyn($(DEV):2,8194)UINT32_LE")
     field(SCAN, "$(SCAN=10 second)")
 }
-record(ai, "$(BASE):VIN_RAW") {
-    field(DTYP, "asynFloat64")
+record(ai, "$(BASE):VIN") {
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,8196)UINT16")
-    field(EGU, "mV")
-    field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):VIN")
-}
-record(calc, "$(BASE):VIN") {
-    field(INPA, "$(BASE):VIN_RAW NPP MS")
-    field(CALC, "A/1000")
+    field(LINR, "SLOPE")
+    field(ESLO, "0.001")
     field(EGU, "V")
     field(PREC, "3")
-    field(TSEL, "$(BASE):VIN_RAW.TIME")
+    field(SCAN, "$(SCAN=10 second)")
 }
-record(ai, "$(BASE):IIN_RAW") {
-    field(DTYP, "asynFloat64")
+record(ai, "$(BASE):IIN") {
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,8197)UINT16")
-    field(EGU, "mA")
-    field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):IIN")
-}
-record(calc, "$(BASE):IIN") {
-    field(INPA, "$(BASE):IIN_RAW NPP MS")
-    field(CALC, "A/1000")
+    field(LINR, "SLOPE")
+    field(ESLO, "0.001")
     field(EGU, "A")
     field(PREC, "3")
-    field(TSEL, "$(BASE):IIN_RAW.TIME")
+    field(SCAN, "$(SCAN=10 second)")
 }
-record(ai, "$(BASE):VOUT_RAW") {
-    field(DTYP, "asynFloat64")
+record(ai, "$(BASE):VOUT") {
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,8198)UINT16")
-    field(EGU, "mV")
-    field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):VOUT")
-}
-record(calc, "$(BASE):VOUT") {
-    field(INPA, "$(BASE):VOUT_RAW NPP MS")
-    field(CALC, "A/1000")
+    field(LINR, "SLOPE")
+    field(ESLO, "0.001")
     field(EGU, "V")
     field(PREC, "3")
-    field(TSEL, "$(BASE):VOUT_RAW.TIME")
+    field(SCAN, "$(SCAN=10 second)")
 }
-record(ai, "$(BASE):IOUT_RAW") {
-    field(DTYP, "asynFloat64")
+record(ai, "$(BASE):IOUT") {
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,8199)UINT16")
-    field(EGU, "mA")
-    field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):IOUT")
-}
-record(calc, "$(BASE):IOUT") {
-    field(INPA, "$(BASE):IOUT_RAW NPP MS")
-    field(CALC, "A/1000")
+    field(LINR, "SLOPE")
+    field(ESLO, "0.001")
     field(EGU, "A")
     field(PREC, "3")
-    field(TSEL, "$(BASE):IOUT_RAW.TIME")
-}
-record(ai, "$(BASE):BAT:VOLTAGE_RAW") {
-    field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):1,8202)UINT16")
-    field(EGU, "mV")
     field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):BAT:VOLTAGE")
 }
-record(calc, "$(BASE):BAT:VOLTAGE") {
-    field(INPA, "$(BASE):BAT:VOLTAGE_RAW NPP MS")
-    field(CALC, "A/1000")
+record(ai, "$(BASE):BAT:VOLTAGE") {
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(DEV):1,8202)UINT16")
+    field(LINR, "SLOPE")
+    field(ESLO, "0.001")
     field(EGU, "V")
     field(PREC, "3")
-    field(TSEL, "$(BASE):BAT:VOLTAGE_RAW.TIME")
-}
-record(ai, "$(BASE):BAT:CURRENT_RAW") {
-    field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):1,8203)UINT16")
-    field(EGU, "mA")
     field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):BAT:CURRENT")
 }
-record(calc, "$(BASE):BAT:CURRENT") {
-    field(INPA, "$(BASE):BAT:CURRENT_RAW NPP MS")
-    field(CALC, "A/1000")
+record(ai, "$(BASE):BAT:CURRENT") {
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(DEV):1,8203)UINT16")
+    field(LINR, "SLOPE")
+    field(ESLO, "0.001")
     field(EGU, "A")
     field(PREC, "3")
-    field(TSEL, "$(BASE):BAT:CURRENT_RAW.TIME")
+    field(SCAN, "$(SCAN=10 second)")
 }
 record(ai, "$(BASE):BAT:TEMP_RAW") {
-    field(DTYP, "asynFloat64")
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,8205)UINT16")
     field(EGU, "K")
     field(SCAN, "$(SCAN=10 second)")
@@ -130,18 +109,24 @@ record(calc, "$(BASE):BAT:TEMP") {
     field(TSEL, "$(BASE):BAT:TEMP_RAW.TIME")
 }
 record(ao, "$(BASE):BAT:TEMP:LOW") {
-    info(autosaveFields, "VAL UDF")
+    info(autosaveFields, "VAL")
     field(DESC, "Battery temperature low limit")
     field(DTYP, "Soft Channel")
     field(VAL, "nan")
+    field(PINI, "YES")
+    field(DRVL, "0")
+    field(DRVH, "50")
     field(EGU, "degC")
     field(PREC, "2")
 }
 record(ao, "$(BASE):BAT:TEMP:HIGH") {
-    info(autosaveFields, "VAL UDF")
+    info(autosaveFields, "VAL")
     field(DESC, "Battery temperature high limit")
     field(DTYP, "Soft Channel")
     field(VAL, "nan")
+    field(PINI, "YES")
+    field(DRVL, "0")
+    field(DRVH, "50")
     field(EGU, "degC")
     field(PREC, "2")
 }
@@ -156,29 +141,14 @@ record(calc, "$(BASE):BAT:TEMP:ALARM") {
     field(INPE, "$(BASE):BAT:TEMP:LOW.UDF NPP")
     field(INPF, "$(BASE):BAT:TEMP:HIGH.UDF NPP")
     field(CALC, "D||E||F||!FINITE(A,B,C)||B>=C?2:(A-273.15<B||A-273.15>C)")
-    field(HIGH, "0.5")
+    field(HIGH, "1")
     field(HSV, "MAJOR")
-    field(HIHI, "1.5")
+    field(HIHI, "2")
     field(HHSV, "INVALID")
     field(EGU, "code")
 }
-record(mbbi, "$(BASE):BAT:TEMP:ALARM:STATE") {
-    field(DESC, "IOC battery temperature alarm")
-    field(DTYP, "Raw Soft Channel")
-    field(INP, "$(BASE):BAT:TEMP:ALARM CP MS")
-    field(NOBT, "2")
-    field(ZRVL, "0")
-    field(ONVL, "1")
-    field(TWVL, "2")
-    field(ZRST, "OK")
-    field(ONST, "ERROR")
-    field(TWST, "INVALID")
-    field(ONSV, "MAJOR")
-    field(TWSV, "INVALID")
-    field(UNSV, "INVALID")
-}
 record(ai, "$(BASE):TEMP_RAW") {
-    field(DTYP, "asynFloat64")
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,8206)UINT16")
     field(EGU, "K")
     field(SCAN, "$(SCAN=10 second)")
@@ -193,18 +163,24 @@ record(calc, "$(BASE):TEMP") {
     field(TSEL, "$(BASE):TEMP_RAW.TIME")
 }
 record(ao, "$(BASE):TEMP:LOW") {
-    info(autosaveFields, "VAL UDF")
+    info(autosaveFields, "VAL")
     field(DESC, "UPS temperature low limit")
     field(DTYP, "Soft Channel")
     field(VAL, "nan")
+    field(PINI, "YES")
+    field(DRVL, "0")
+    field(DRVH, "50")
     field(EGU, "degC")
     field(PREC, "2")
 }
 record(ao, "$(BASE):TEMP:HIGH") {
-    info(autosaveFields, "VAL UDF")
+    info(autosaveFields, "VAL")
     field(DESC, "UPS temperature high limit")
     field(DTYP, "Soft Channel")
     field(VAL, "nan")
+    field(PINI, "YES")
+    field(DRVL, "0")
+    field(DRVH, "50")
     field(EGU, "degC")
     field(PREC, "2")
 }
@@ -219,247 +195,194 @@ record(calc, "$(BASE):TEMP:ALARM") {
     field(INPE, "$(BASE):TEMP:LOW.UDF NPP")
     field(INPF, "$(BASE):TEMP:HIGH.UDF NPP")
     field(CALC, "D||E||F||!FINITE(A,B,C)||B>=C?2:(A-273.15<B||A-273.15>C)")
-    field(HIGH, "0.5")
+    field(HIGH, "1")
     field(HSV, "MAJOR")
-    field(HIHI, "1.5")
+    field(HIHI, "2")
     field(HHSV, "INVALID")
     field(EGU, "code")
 }
 record(ai, "$(BASE):BAT:SOC") {
-    field(DTYP, "asynFloat64")
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,8207)UINT16")
     field(EGU, "%")
     field(SCAN, "$(SCAN=10 second)")
 }
-record(ai, "$(BASE):BAT:SOH") {
+record(ai, "$(BASE):BAT:SOC:REMAINING_TIME") {
+    field(DESC, "SOC remaining time")
     field(DTYP, "asynFloat64")
+    field(INP, "@asyn($(DEV):2,8208)UINT32_LE")
+    field(EGU, "s")
+    field(SCAN, "$(SCAN=10 second)")
+}
+record(ai, "$(BASE):BAT:SOH") {
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,8211)UINT16")
     field(EGU, "%")
     field(SCAN, "$(SCAN=10 second)")
 }
+record(ai, "$(BASE):BAT:SOH:REMAINING_LIFETIME") {
+    field(DESC, "SOH remaining lifetime")
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(DEV):1,8212)UINT16")
+    field(EGU, "days")
+    field(SCAN, "$(SCAN=10 second)")
+}
 
-# 0x40 is four bytes in the EDS, although the manual says two.
 record(ai, "$(BASE):COUNT:OPERATION_TIME") {
     field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):2,8216)$(U32=UINT32_LE)")
+    field(INP, "@asyn($(DEV):2,8216)UINT32_LE")
     field(EGU, "s")
     field(SCAN, "$(SCAN=10 second)")
 }
 record(ai, "$(BASE):COUNT:STARTS") {
     field(EGU, "count")
     field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):2,8220)$(U32=UINT32_LE)")
+    field(INP, "@asyn($(DEV):2,8220)UINT32_LE")
     field(SCAN, "$(SCAN=10 second)")
 }
 record(ai, "$(BASE):COUNT:BAT_EVENTS") {
     field(EGU, "count")
     field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):2,8224)$(U32=UINT32_LE)")
+    field(INP, "@asyn($(DEV):2,8224)UINT32_LE")
     field(SCAN, "$(SCAN=10 second)")
 }
 record(ai, "$(BASE):COUNT:BAT_TIME") {
     field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):2,8228)$(U32=UINT32_LE)")
+    field(INP, "@asyn($(DEV):2,8228)UINT32_LE")
+    field(EGU, "s")
+    field(SCAN, "$(SCAN=10 second)")
+}
+record(ai, "$(BASE):COUNT:BAT_TIME_ACTUAL") {
+    field(DESC, "Actual battery mode time")
+    field(DTYP, "asynFloat64")
+    field(INP, "@asyn($(DEV):2,8232)UINT32_LE")
     field(EGU, "s")
     field(SCAN, "$(SCAN=10 second)")
 }
 record(ai, "$(BASE):ALARM:CODE") {
     field(EGU, "bitmask")
     field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):2,12288)$(U32=UINT32_LE)")
+    field(INP, "@asyn($(DEV):2,12288)UINT32_LE")
     field(SCAN, "$(SCAN=10 second)")
 }
 record(ai, "$(BASE):WARNING:CODE") {
     field(EGU, "bitmask")
     field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):2,12306)$(U32=UINT32_LE)")
+    field(INP, "@asyn($(DEV):2,12306)UINT32_LE")
     field(SCAN, "$(SCAN=10 second)")
 }
 
-# Battery 1 bank 0x42xx is inferred from EC minus 0x2000 and PN 0x42A8.
-# Most battery PN entries omit the bank prefix; these reads need verification.
 record(ai, "$(BASE):BAT:FW") {
     field(EGU, "code")
-    field(DTYP, "asynFloat64")
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,16898)UINT16")
     field(SCAN, "$(SCAN=10 second)")
 }
 
-record(ai, "$(BASE):BAT:NOMINAL_CAPACITY_RAW") {
-    field(DTYP, "asynFloat64")
+record(ai, "$(BASE):BAT:NOMINAL_CAPACITY") {
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,16913)UINT16")
-    field(EGU, "0.1 Ah")
-    field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):BAT:NOMINAL_CAPACITY")
-}
-record(calc, "$(BASE):BAT:NOMINAL_CAPACITY") {
-    field(INPA, "$(BASE):BAT:NOMINAL_CAPACITY_RAW NPP MS")
-    field(CALC, "A/10")
+    field(LINR, "SLOPE")
+    field(ESLO, "0.1")
     field(EGU, "Ah")
     field(PREC, "1")
-    field(TSEL, "$(BASE):BAT:NOMINAL_CAPACITY_RAW.TIME")
-}
-record(ai, "$(BASE):BAT:NOMINAL_RESISTANCE_RAW") {
-    field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):1,16914)UINT16")
-    field(EGU, "mOhm")
     field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):BAT:NOMINAL_RESISTANCE")
 }
-record(calc, "$(BASE):BAT:NOMINAL_RESISTANCE") {
-    field(INPA, "$(BASE):BAT:NOMINAL_RESISTANCE_RAW NPP MS")
-    field(CALC, "A/1000")
+record(ai, "$(BASE):BAT:NOMINAL_RESISTANCE") {
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(DEV):1,16914)UINT16")
+    field(LINR, "SLOPE")
+    field(ESLO, "0.001")
     field(EGU, "Ohm")
     field(PREC, "3")
-    field(TSEL, "$(BASE):BAT:NOMINAL_RESISTANCE_RAW.TIME")
-}
-record(ai, "$(BASE):BAT:NOMINAL_LIFETIME") {
-    field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):1,16920)UINT16")
-    field(EGU, "months")
     field(SCAN, "$(SCAN=10 second)")
 }
-record(ai, "$(BASE):BAT:CHARGE_CURRENT_MAX_RAW") {
-    field(DTYP, "asynFloat64")
+record(ai, "$(BASE):BAT:CHARGE_CURRENT_MAX") {
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,16921)UINT16")
-    field(EGU, "mA")
-    field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):BAT:CHARGE_CURRENT_MAX")
-}
-record(calc, "$(BASE):BAT:CHARGE_CURRENT_MAX") {
-    field(INPA, "$(BASE):BAT:CHARGE_CURRENT_MAX_RAW NPP MS")
-    field(CALC, "A/1000")
+    field(LINR, "SLOPE")
+    field(ESLO, "0.001")
     field(EGU, "A")
     field(PREC, "3")
-    field(TSEL, "$(BASE):BAT:CHARGE_CURRENT_MAX_RAW.TIME")
+    field(SCAN, "$(SCAN=10 second)")
 }
-record(ai, "$(BASE):BAT:ABSORPTION_VOLTAGE_RAW") {
-    field(DTYP, "asynFloat64")
+record(ai, "$(BASE):BAT:ABSORPTION_VOLTAGE") {
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,16922)UINT16")
-    field(EGU, "mV")
-    field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):BAT:ABSORPTION_VOLTAGE")
-}
-record(calc, "$(BASE):BAT:ABSORPTION_VOLTAGE") {
-    field(INPA, "$(BASE):BAT:ABSORPTION_VOLTAGE_RAW NPP MS")
-    field(CALC, "A/1000")
+    field(LINR, "SLOPE")
+    field(ESLO, "0.001")
     field(EGU, "V")
     field(PREC, "3")
-    field(TSEL, "$(BASE):BAT:ABSORPTION_VOLTAGE_RAW.TIME")
+    field(SCAN, "$(SCAN=10 second)")
 }
-record(ai, "$(BASE):BAT:CHARGE_END_VOLTAGE_RAW") {
-    field(DTYP, "asynFloat64")
+record(ai, "$(BASE):BAT:CHARGE_END_VOLTAGE") {
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,16923)UINT16")
-    field(EGU, "mV")
-    field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):BAT:CHARGE_END_VOLTAGE")
-}
-record(calc, "$(BASE):BAT:CHARGE_END_VOLTAGE") {
-    field(INPA, "$(BASE):BAT:CHARGE_END_VOLTAGE_RAW NPP MS")
-    field(CALC, "A/1000")
+    field(LINR, "SLOPE")
+    field(ESLO, "0.001")
     field(EGU, "V")
     field(PREC, "3")
-    field(TSEL, "$(BASE):BAT:CHARGE_END_VOLTAGE_RAW.TIME")
-}
-record(ai, "$(BASE):BAT:CHARGE_TEMP_COEFF_RAW") {
-    field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):1,16924)UINT16")
-    field(EGU, "mV/K")
     field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):BAT:CHARGE_TEMP_COEFF")
 }
-record(calc, "$(BASE):BAT:CHARGE_TEMP_COEFF") {
-    field(INPA, "$(BASE):BAT:CHARGE_TEMP_COEFF_RAW NPP MS")
-    field(CALC, "A/1000")
+record(ai, "$(BASE):BAT:CHARGE_TEMP_COEFF") {
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(DEV):1,16924)UINT16")
+    field(LINR, "SLOPE")
+    field(ESLO, "0.001")
     field(EGU, "V/K")
     field(PREC, "3")
-    field(TSEL, "$(BASE):BAT:CHARGE_TEMP_COEFF_RAW.TIME")
-}
-record(ai, "$(BASE):BAT:DISCHARGE_END_VOLTAGE_RAW") {
-    field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):1,16925)UINT16")
-    field(EGU, "mV")
     field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):BAT:DISCHARGE_END_VOLTAGE")
 }
-record(calc, "$(BASE):BAT:DISCHARGE_END_VOLTAGE") {
-    field(INPA, "$(BASE):BAT:DISCHARGE_END_VOLTAGE_RAW NPP MS")
-    field(CALC, "A/1000")
+record(ai, "$(BASE):BAT:DISCHARGE_END_VOLTAGE") {
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(DEV):1,16925)UINT16")
+    field(LINR, "SLOPE")
+    field(ESLO, "0.001")
     field(EGU, "V")
     field(PREC, "3")
-    field(TSEL, "$(BASE):BAT:DISCHARGE_END_VOLTAGE_RAW.TIME")
-}
-record(ai, "$(BASE):BAT:DISCHARGE_CURRENT_MAX_RAW") {
-    field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):1,16926)UINT16")
-    field(EGU, "mA")
     field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):BAT:DISCHARGE_CURRENT_MAX")
 }
-record(calc, "$(BASE):BAT:DISCHARGE_CURRENT_MAX") {
-    field(INPA, "$(BASE):BAT:DISCHARGE_CURRENT_MAX_RAW NPP MS")
-    field(CALC, "A/1000")
+record(ai, "$(BASE):BAT:DISCHARGE_CURRENT_MAX") {
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(DEV):1,16926)UINT16")
+    field(LINR, "SLOPE")
+    field(ESLO, "0.001")
     field(EGU, "A")
     field(PREC, "3")
-    field(TSEL, "$(BASE):BAT:DISCHARGE_CURRENT_MAX_RAW.TIME")
-}
-record(ai, "$(BASE):BAT:MODULE:SOC") {
-    field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):1,17031)UINT16")
-    field(EGU, "%")
     field(SCAN, "$(SCAN=10 second)")
 }
-record(ai, "$(BASE):BAT:MODULE:SOH") {
-    field(DTYP, "asynFloat64")
-    field(INP, "@asyn($(DEV):1,17032)UINT16")
-    field(EGU, "%")
-    field(SCAN, "$(SCAN=10 second)")
-}
-record(ai, "$(BASE):BAT:MODULE:TEMP_RAW") {
-    field(DTYP, "asynFloat64")
+
+record(ai, "$(BASE):BAT:MODULE:TEMP") {
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,17059)UINT16")
-    field(EGU, "K")
-    field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):BAT:MODULE:TEMP")
-}
-record(calc, "$(BASE):BAT:MODULE:TEMP") {
-    field(INPA, "$(BASE):BAT:MODULE:TEMP_RAW NPP MS")
-    field(CALC, "A-273.15")
+    field(LINR, "SLOPE")
+    field(ESLO, "1")
+    field(EOFF, "-273.15")
     field(EGU, "degC")
     field(PREC, "2")
-    field(TSEL, "$(BASE):BAT:MODULE:TEMP_RAW.TIME")
+    field(SCAN, "$(SCAN=10 second)")
 }
 record(ai, "$(BASE):BAT:MODULE:FUSE_RAW") {
     field(EGU, "code")
-    field(DTYP, "asynFloat64")
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,17061)UINT16")
     field(SCAN, "$(SCAN=10 second)")
 }
-record(ai, "$(BASE):BAT:MODULE:INTERNAL_VOLTAGE_RAW") {
-    field(DTYP, "asynFloat64")
+record(ai, "$(BASE):BAT:MODULE:INTERNAL_VOLTAGE") {
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,17063)UINT16")
-    field(EGU, "mV")
-    field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):BAT:MODULE:INTERNAL_VOLTAGE")
-}
-record(calc, "$(BASE):BAT:MODULE:INTERNAL_VOLTAGE") {
-    field(INPA, "$(BASE):BAT:MODULE:INTERNAL_VOLTAGE_RAW NPP MS")
-    field(CALC, "A/1000")
+    field(LINR, "SLOPE")
+    field(ESLO, "0.001")
     field(EGU, "V")
     field(PREC, "3")
-    field(TSEL, "$(BASE):BAT:MODULE:INTERNAL_VOLTAGE_RAW.TIME")
+    field(SCAN, "$(SCAN=10 second)")
 }
-record(ai, "$(BASE):BAT:MODULE:BLOCK_VOLTAGE_RAW") {
-    field(DTYP, "asynFloat64")
+record(ai, "$(BASE):BAT:MODULE:BLOCK_VOLTAGE") {
+    field(DTYP, "asynInt32")
     field(INP, "@asyn($(DEV):1,17064)UINT16")
-    field(EGU, "mV")
-    field(SCAN, "$(SCAN=10 second)")
-    field(FLNK, "$(BASE):BAT:MODULE:BLOCK_VOLTAGE")
-}
-record(calc, "$(BASE):BAT:MODULE:BLOCK_VOLTAGE") {
-    field(INPA, "$(BASE):BAT:MODULE:BLOCK_VOLTAGE_RAW NPP MS")
-    field(CALC, "A/1000")
+    field(LINR, "SLOPE")
+    field(ESLO, "0.001")
     field(EGU, "V")
     field(PREC, "3")
-    field(TSEL, "$(BASE):BAT:MODULE:BLOCK_VOLTAGE_RAW.TIME")
+    field(SCAN, "$(SCAN=10 second)")
 }

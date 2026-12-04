@@ -24,26 +24,22 @@ ups_registerRecordDeviceDriver(pdbbase)
 $$LOOP(DEVICE)
 drvAsynIPPortConfigure("bus$$INDEX", "$$HOST:$$PORT", 0, 0, 0)
 modbusInterposeConfig("bus$$INDEX", 0, 2000, 0)
-# Unit 1 and function 3 (read holding registers) succeeded in hardware probes.
+# Function 3 reads holding registers
 drvModbusAsynConfigure("ups$$INDEX:1", "bus$$INDEX", 1, 3, -1, 1, "UINT16", 0, "QUINT4_UPS")
 drvModbusAsynConfigure("ups$$INDEX:2", "bus$$INDEX", 1, 3, -1, 2, "UINT32_LE", 0, "QUINT4_UPS")
 drvModbusAsynConfigure("ups$$INDEX:4", "bus$$INDEX", 1, 3, -1, 4, "UINT16", 0, "QUINT4_UPS")
 drvModbusAsynConfigure("ups$$INDEX:16", "bus$$INDEX", 1, 3, -1, 16, "STRING_HIGH_LOW", 0, "QUINT4_UPS")
-# Function 16 writes exactly the requested value.
-# Positive pollMsec permits initial reads of numeric outputs; write ports do not poll.
+# Function 16 writes to holding registers
 drvModbusAsynConfigure("ups$$INDEX:W1", "bus$$INDEX", 1, 16, -1, 1, "UINT16", 1, "QUINT4_UPS")
 drvModbusAsynConfigure("ups$$INDEX:W2", "bus$$INDEX", 1, 16, -1, 2, "UINT32_LE", 1, "QUINT4_UPS")
-# Relative string ports support Modbus's initial-read cache for string outputs.
-drvModbusAsynConfigure("ups$$INDEX:W_DEVICE_NAME", "bus$$INDEX", 1, 16, 4096, 16, "STRING_HIGH_LOW", 1, "QUINT4_UPS")
-drvModbusAsynConfigure("ups$$INDEX:W_SYSTEM_NAME", "bus$$INDEX", 1, 16, 4128, 16, "STRING_HIGH_LOW", 1, "QUINT4_UPS")
 $$ENDLOOP(DEVICE)
 
 ## Load record instances
 dbLoadRecords( "db/iocSoft.db", "IOC=$(IOC_PV)")
 dbLoadRecords( "db/save_restoreStatus.db", "P=$(IOC_PV):")
 $$LOOP(DEVICE)
-dbLoadRecords("db/ups.db", "BASE=$$BASE, DEV=ups$$INDEX, SCAN=$$IF(SCAN,$$SCAN,10 second), U32=UINT32_LE, STRING=STRING_HIGH_LOW")
-dbLoadRecords("db/upsSettings.db", "BASE=$$BASE, DEV=ups$$INDEX, SCAN=$$IF(SCAN,$$SCAN,10 second), U32=UINT32_LE, STRING=STRING_HIGH_LOW")
+dbLoadRecords("db/ups.db", "BASE=$$BASE, DEV=ups$$INDEX, SCAN=$$IF(SCAN,$$SCAN,10 second)")
+dbLoadRecords("db/upsSettings.db", "BASE=$$BASE, DEV=ups$$INDEX, SCAN=$$IF(SCAN,$$SCAN,10 second)")
 dbLoadRecords("db/upsStatus.db", "BASE=$$BASE")
 $$ENDLOOP(DEVICE)
 
